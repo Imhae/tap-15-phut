@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>15 phút giảm mỡ mỗi ngày</title>
+<meta name="claude:search" content="Ứng dụng tập thể dục 15 phút mỗi ngày với hình người động minh hoạ từng động tác, đồng hồ đếm giờ, đọc hướng dẫn bằng giọng nói và tiếng bíp. Gồm 3 phút khởi động và 4 động tác lặp 3 vòng, 45 giây tập 15 giây nghỉ. Có lịch đánh dấu ngày đã tập, đếm ngày tới Tết và sổ ghi cân nặng. Giống một ứng dụng HIIT hoặc workout timer.">
+<meta name="theme-color" content="#ff4f2e">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:#fff;--ink:#1d1419;--mute:#6b5d63;--line:#f0e2dc;--soft:#fff2eb;--co:#ff4f2e;--sun:#ffc93c;--deep:#1d1419}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#140f11;--ink:#f6ece7;--mute:#b3a3a9;--line:#2c2125;--soft:#211719;--co:#e8452a}}
+:root[data-theme=dark]{--bg:#140f11;--ink:#f6ece7;--mute:#b3a3a9;--line:#2c2125;--soft:#211719;--co:#e8452a;color-scheme:dark}
+:root[data-theme=light]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Be Vietnam Pro',system-ui,-apple-system,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:max(18px,env(safe-area-inset-left)) max(18px,env(safe-area-inset-right))}
+.hero{background:var(--co);color:#fff;padding-top:max(14px,env(safe-area-inset-top))}
+.hg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"t f" "b f";column-gap:32px;align-items:end;padding-block:24px 10px}
+.ht{grid-area:t}.hf{grid-area:f;width:100%;height:auto;max-height:52vh;align-self:center}.hb{grid-area:b;align-self:start}
+h1{font-size:clamp(32px,7vw,52px);line-height:1.05;font-weight:800;margin:0 0 12px;letter-spacing:-.015em}
+.lede{margin:0;font-size:17px;max-width:34em}
+.big{background:var(--deep);color:#fff;border:0;border-radius:999px;padding:14px 28px;font-weight:700;font-size:19px;min-height:58px;width:100%;max-width:380px;margin-top:18px;display:flex;align-items:center;justify-content:center;gap:10px}
+.big svg{width:22px;height:22px;fill:currentColor}
+.tm0{font-size:14px;margin:10px 0 0;min-height:1.4em}
+@media(max-width:760px){.hg{grid-template-columns:minmax(0,1fr);grid-template-areas:"t" "f" "b";padding-top:12px}.hf{max-height:40vh}.big{max-width:none}}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid rgba(255,255,255,.4);padding-block:14px 20px;gap:10px}
+.stats b{display:block;font-size:clamp(28px,6vw,42px);font-weight:800;line-height:1.05}
+.stats span{font-size:13px;line-height:1.3;display:block}
+main section{padding:44px 0 4px}
+h2{font-size:clamp(24px,4.6vw,32px);line-height:1.1;margin:0 0 6px;font-weight:800;letter-spacing:-.01em}
+.sd{color:var(--mute);margin:0 0 18px;max-width:40em}
+.tl{display:flex;gap:4px;border-radius:14px;overflow:hidden;font-size:14px;font-weight:700}
+.tl div{padding:12px 10px;line-height:1.25}
+.tl small{display:block;font-weight:400;font-size:13px}
+.tl .w{flex:3;background:var(--sun);color:#1d1419}.tl .r{flex:4;background:var(--co);color:#fff}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px}
+.card{background:var(--soft);border-radius:22px;padding:14px 16px 18px}
+.card svg{width:100%;height:auto;aspect-ratio:300/240;display:block}
+.card h3{font-size:21px;line-height:1.2;margin:6px 0 2px}
+.tg{color:var(--co);font-weight:700;font-size:14px;margin:0}
+.card ol{padding-left:20px;margin:10px 0 0}.card li{margin:6px 0}.card li b{display:block}
+.hip{background:var(--sun);color:#1d1419;border-radius:14px;padding:10px 12px;font-size:14px;margin-top:12px}
+.calw{max-width:620px}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.cal .h{font-size:13px;color:var(--mute);text-align:center;font-weight:600}
+.cal button{aspect-ratio:1;border:0;border-radius:12px;background:var(--soft);font-weight:600;font-size:14px;min-height:40px;padding:0;line-height:1.1}
+.cal button small{display:block;font-size:10px;font-weight:700}
+.cal .d{background:var(--co);color:#fff}
+.cal .td{box-shadow:inset 0 0 0 2.5px var(--ink)}
+.cal .fu{opacity:.5}
+.cal .tet{background:var(--sun);color:#1d1419}
+.cal .x{visibility:hidden}
+.bar{height:12px;border-radius:6px;background:var(--soft);overflow:hidden;margin:6px 0 16px}.bar i{display:block;height:100%;background:var(--co);border-radius:6px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+input[type=number]{font:inherit;font-size:17px;padding:10px 14px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);width:140px;min-height:48px}
+.btn{border:0;border-radius:999px;background:var(--co);color:#fff;font-weight:700;padding:10px 22px;min-height:48px}
+.btn.g{background:var(--soft);color:var(--ink)}
+#wch{width:100%;height:160px;display:block;margin-top:16px;color:var(--co)}
+.wl{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;font-size:14px;color:var(--mute)}
+.wl span{background:var(--soft);border-radius:999px;padding:4px 10px}
+.big3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px}
+.note{border-top:3px solid var(--co);padding-top:10px}.note h3{margin:0 0 4px;font-size:18px}.note p{margin:0}
+.sw{display:flex;align-items:center;gap:12px;min-height:48px;font-weight:600}
+.sw input{width:24px;height:24px;accent-color:var(--co)}
+footer{color:var(--mute);font-size:14px;padding:36px 0 max(36px,env(safe-area-inset-bottom))}
+/* session */
+.ses{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;background:var(--sb);color:var(--sc);padding:max(10px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));transition:background-color .5s}
+.ses[hidden]{display:none}
+.ses,.ses.work{--sb:#ff4f2e;--sc:#fff}.ses.rest,.ses.prep,.ses.cool{--sb:#1d1419;--sc:#fff}.ses.warm{--sb:#ffc93c;--sc:#1d1419}
+.top{display:flex;align-items:center;gap:12px}
+.ib{width:46px;height:46px;border-radius:50%;border:0;background:rgba(0,0,0,.14);display:grid;place-items:center;flex:none;padding:0}
+.ib svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.top .lb{flex:1;text-align:center;line-height:1.25}.top .lb b{display:block;font-size:16px}.top .lb span{font-size:14px;opacity:.85}
+.segs{display:flex;gap:3px;margin:10px 0 4px}.segs i{height:5px;border-radius:3px;background:currentColor;opacity:.22}.segs i.on{opacity:1}.segs i.cur{opacity:.6}
+.sm{flex:1;display:flex;flex-direction:column;min-height:0}
+.sf{flex:1 1 0;min-height:120px;width:100%}
+.si{display:flex;flex-direction:column;align-items:center;text-align:center}
+.cue{background:rgba(0,0,0,.15);padding:8px 18px;border-radius:999px;font-weight:700;font-size:18px;min-height:44px;line-height:28px}
+#sTi{font-size:clamp(24px,6.4vw,38px);margin:10px 0 0;line-height:1.1}
+.tmr{font-size:clamp(72px,22vw,128px);font-weight:800;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.pg{height:7px;width:100%;max-width:520px;background:rgba(0,0,0,.16);border-radius:4px;overflow:hidden}.pg i{display:block;height:100%;width:0;background:currentColor}
+.tip{margin:10px 0 0;font-size:15px;max-width:30em;min-height:1.5em}
+.tip.h{background:rgba(0,0,0,.14);border-radius:14px;padding:8px 12px}
+.ctl{display:flex;justify-content:center;align-items:center;gap:22px;margin-top:12px}
+.ctl button{width:62px;height:62px;border-radius:50%;border:0;background:rgba(0,0,0,.15);display:grid;place-items:center;padding:0}
+.ctl svg{width:26px;height:26px;fill:currentColor}
+.ctl .pl{width:86px;height:86px;background:var(--sc);color:var(--sb)}.ctl .pl svg{width:36px;height:36px}
+@media(orientation:landscape) and (max-height:560px){.sm{flex-direction:row;gap:16px;align-items:center}.sf{flex:1 1 50%;height:100%}.si{flex:1 1 50%}.tmr{font-size:min(22vh,110px)}#sTi{font-size:26px}}
+.dlg{position:absolute;inset:0;background:rgba(0,0,0,.55);display:grid;place-items:center;padding:20px;z-index:2}
+.dlg[hidden]{display:none}
+.dlg>div{background:var(--bg);color:var(--ink);border-radius:24px;padding:24px;max-width:380px;width:100%;text-align:center}
+.dlg h3{font-size:26px;line-height:1.15;margin:0 0 8px}.dlg p{margin:0 0 18px;color:var(--mute)}
+.dlg .row{justify-content:center}
+.hf,.sf,.card svg{background:#fdf6f1;border-radius:24px;color:#1d1419}
+.pr .fl{stroke:currentColor;stroke-width:3;opacity:.35}.pr .pp{fill:currentColor;opacity:.28}.pr .pl{stroke:currentColor;stroke-width:5;opacity:.28}
+.pr .gh{fill:none;stroke:currentColor;stroke-width:3;stroke-dasharray:5 6;opacity:.4;stroke-linecap:round}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap hg">
+    <div class="ht">
+      <h1>15 phút mỗi ngày, gọn dần tới Tết</h1>
+      <p class="lede">3 phút khởi động, rồi 4 động tác lặp 3 vòng: 45 giây tập, 15 giây nghỉ. Mọi động tác đã chỉnh nhẹ cho khớp háng trái.</p>
+    </div>
+    <svg id="heroFig" class="hf" role="img" aria-label="Hình người minh hoạ động tác squat nông vươn tay"></svg>
+    <div class="hb">
+      <button id="go" class="big"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Bắt đầu buổi tập</button>
+      <p id="todayMsg" class="tm0"></p>
+    </div>
+  </div>
+  <div class="wrap stats" id="stats"></div>
+</header>
+
+<main class="wrap">
+  <section>
+    <h2>Một buổi tập gồm gì</h2>
+    <p class="sd">Bấm bắt đầu rồi đặt điện thoại ở chỗ dễ nhìn. App tự chuyển động tác, đọc hướng dẫn và kêu bíp 3 giây trước khi đổi.</p>
+    <div class="tl"><div class="w">Khởi động<small>3 phút</small></div><div class="r">Vòng 1<small>4 phút</small></div><div class="r">Vòng 2<small>4 phút</small></div><div class="r">Vòng 3<small>4 phút</small></div></div>
+  </section>
+
+  <section>
+    <h2>Từng động tác</h2>
+    <p class="sd">Xem hình động trước khi tập lần đầu. Làm chậm, đúng tư thế quan trọng hơn làm nhanh.</p>
+    <div class="cards" id="cards"></div>
+  </section>
+
+  <section>
+    <h2>Lịch tập tới Tết</h2>
+    <p class="sd" id="calNote">Ngày tập xong tự tô màu. Chạm vào một ngày để tự đánh dấu hoặc bỏ đánh dấu.</p>
+    <div class="calw">
+      <div id="prog"></div>
+      <div class="cal" id="cal"></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Cân nặng</h2>
+    <p class="sd">Cân 1 lần mỗi tuần, buổi sáng sau khi thức dậy, để số liệu ổn định.</p>
+    <form class="row" id="wf">
+      <input type="number" id="wi" inputmode="decimal" step="0.1" min="20" max="250" placeholder="kg" aria-label="Cân nặng hôm nay (kg)">
+      <button class="btn" type="submit">Lưu hôm nay</button>
+      <button class="btn g" type="button" id="wu" hidden>Xoá lần lưu gần nhất</button>
+    </form>
+    <p id="wsum" class="sd" style="margin:12px 0 0"></p>
+    <svg id="wch" role="img" aria-label="Biểu đồ cân nặng"></svg>
+    <div class="wl" id="wl"></div>
+  </section>
+
+  <section>
+    <h2>Lưu ý để tập an toàn và giảm mỡ thật</h2>
+    <div class="big3">
+      <div class="note"><h3>Khi háng trái báo đau</h3><p>Đau nhói ở nếp bẹn trái khi squat hoặc xoay eo: giảm biên độ hạ hông hoặc nhấc chân còn một nửa. Vẫn đau thì bỏ nhấc chân trái, chỉ xoay thân trên.</p></div>
+      <div class="note"><h3>Không nín thở</h3><p>Luôn thở ra ở nhịp dùng lực, khi đẩy người lên hoặc siết bụng. Dòng chữ trên hình sẽ nhắc bạn hít hay thở.</p></div>
+      <div class="note"><h3>Mỡ giảm đều toàn thân</h3><p>Không có bài nào đốt mỡ riêng một chỗ. Tập đều mỗi ngày, ăn bớt đồ ngọt, tinh bột trắng, ăn đủ đạm và rau, ngủ đủ giấc thì bụng, hông, đùi, bắp tay sẽ gọn dần.</p></div>
+      <div class="note"><h3>Khi nào nên dừng</h3><p>Đau tăng dần sau mỗi buổi, đau cả khi nghỉ, hoặc tê lan xuống chân: dừng tập và đi khám để biết rõ tình trạng khớp háng.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Cài đặt</h2>
+    <label class="sw"><input type="checkbox" id="cVoice"> Đọc hướng dẫn bằng giọng nói</label>
+    <label class="sw"><input type="checkbox" id="cSound"> Tiếng bíp khi đổi động tác</label>
+    <p class="sd" id="voiceNote" style="margin-top:6px"></p>
+  </section>
+</main>
+<footer class="wrap">Lịch tập và cân nặng lưu ngay trong trình duyệt của máy này. Mở bằng cùng một máy và cùng trình duyệt để giữ dữ liệu.</footer>
+
+<div class="ses" id="ses" hidden>
+  <div class="top">
+    <button class="ib" id="bX" aria-label="Dừng buổi tập"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <div class="lb"><b id="sSub"></b><span id="sLeft"></span></div>
+    <button class="ib" id="bSnd" aria-label="Bật hoặc tắt âm thanh"><svg viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6L8 10z"/><path id="sndW" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/><path id="sndX" d="M16 9l6 6M22 9l-6 6"/></svg></button>
+  </div>
+  <div class="segs" id="segs"></div>
+  <div class="sm">
+    <svg class="sf" id="sFig" role="img" aria-label="Hình người minh hoạ động tác"></svg>
+    <div class="si">
+      <div class="cue" id="sCue"></div>
+      <h2 id="sTi"></h2>
+      <div class="tmr" id="sTm">0:00</div>
+      <div class="pg"><i id="sPg"></i></div>
+      <p class="tip" id="sTip"></p>
+      <div class="ctl">
+        <button id="bPrev" aria-label="Động tác trước"><svg viewBox="0 0 24 24"><path d="M6 6h2.5v12H6zM10 12l9 6V6z"/></svg></button>
+        <button id="bPlay" class="pl" aria-label="Tạm dừng"><svg viewBox="0 0 24 24"><path id="plI" d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></button>
+        <button id="bNext" aria-label="Động tác tiếp"><svg viewBox="0 0 24 24"><path d="M15.5 6H18v12h-2.5zM5 18l9-6-9-6z"/></svg></button>
+      </div>
+    </div>
+  </div>
+  <div class="dlg" id="dQuit" hidden><div>
+    <h3>Dừng buổi tập?</h3><p>Buổi này chưa xong nên sẽ chưa được tô vào lịch.</p>
+    <div class="row"><button class="btn g" id="qNo">Tập tiếp</button><button class="btn" id="qYes">Dừng</button></div>
+  </div></div>
+  <div class="dlg" id="dDone" hidden><div>
+    <h3>Xong buổi hôm nay</h3><p id="doneTx"></p>
+    <div class="row"><button class="btn" id="dOk">Về trang chính</button></div>
+  </div></div>
+</div>
+
+<script>
+{
+const D=Math.PI/180,$=s=>document.getElementById(s);
+const dv=a=>[Math.sin(a*D),Math.cos(a*D)];
+
+/* ---------- stick figure ---------- */
+function ik(r,t,L1,L2,b){
+  const dx=t[0]-r[0],dy=t[1]-r[1];
+  let d=Math.hypot(dx,dy);d=Math.min(Math.max(d,Math.abs(L1-L2)+.1),L1+L2-.1);
+  const base=Math.atan2(dy,dx),a=Math.acos((L1*L1+d*d-L2*L2)/(2*L1*d)),e=base+b*a;
+  const E=[r[0]+L1*Math.cos(e),r[1]+L1*Math.sin(e)],ex=t[0]-E[0],ey=t[1]-E[1],m=Math.hypot(ex,ey)||1;
+  return [E,[E[0]+ex/m*L2,E[1]+ey/m*L2]];
+}
+function solve(p){
+  const w=p.w||0,u=dv(p.t),q=[-u[1],u[0]],P={H:[0,0]};
+  P.S=[u[0]*60,u[1]*60];
+  const hu=dv(p.h??p.t);P.hd=[P.S[0]+hu[0]*19,P.S[1]+hu[1]*19];
+  const sw=15*w,hw=9*w,sx=p.sdx||0,sy=p.sdy||0;
+  P.Ls=[P.S[0]+q[0]*sw+sx,P.S[1]+q[1]*sw+sy];P.Rs=[P.S[0]-q[0]*sw+sx,P.S[1]-q[1]*sw+sy];
+  P.Lh=[hw,0];P.Rh=[-hw,0];
+  const ang={};
+  for(const s of 'LR'){
+    if(p[s+'a1']!=null){const a=dv(p[s+'a1']),b=dv(p[s+'a2']),r=P[s+'s'];P[s+'e']=[r[0]+a[0]*32,r[1]+a[1]*32];P[s+'w']=[P[s+'e'][0]+b[0]*30,P[s+'e'][1]+b[1]*30]}
+    if(p[s+'l1']!=null){const k1=44*(p[s+'l1s']??1),k2=44*(p[s+'l2s']??1),a=dv(p[s+'l1']),b=dv(p[s+'l2']),r=P[s+'h'];P[s+'k']=[r[0]+a[0]*k1,r[1]+a[1]*k1];P[s+'n']=[P[s+'k'][0]+b[0]*k2,P[s+'k'][1]+b[1]*k2];ang[s]=p[s+'l2']}
+  }
+  let o=[p.x||0,p.y||0];
+  if(p.an){const a=P[p.an];o=[p.ax-a[0],p.ay-a[1]]}
+  for(const s of 'LR'){
+    if(p[s+'aX']!=null){const r=ik(P[s+'s'],[p[s+'aX']-o[0],p[s+'aY']-o[1]],32,30,p[s+'ab']??1);P[s+'e']=r[0];P[s+'w']=r[1]}
+    if(p[s+'lX']!=null){const r=ik(P[s+'h'],[p[s+'lX']-o[0],p[s+'lY']-o[1]],44,44,p[s+'lb']??-1);P[s+'k']=r[0];P[s+'n']=r[1];ang[s]=Math.atan2(r[1][0]-r[0][0],r[1][1]-r[0][1])/D}
+  }
+  for(const s of 'LR'){const f=dv(ang[s]+(w>.5?(s==='L'?90:-90):90)+(p[s+'f']||0)),n=P[s+'n'],l=13-6*w;P[s+'t']=[n[0]+f[0]*l,n[1]+f[1]*l]}
+  if(p.g)o[1]=217-Math.max(P.Ln[1],P.Rn[1]);
+  for(const k in P)P[k]=[P[k][0]+o[0],P[k][1]+o[1]];
+  return P;
+}
+function lerp(a,b,k){const o={};for(const key in a){const x=a[key],y=b[key];o[key]=(typeof x==='number'&&typeof y==='number')?x+(y-x)*k:x}return o}
+function sample(an,t){
+  if(an.fn)return an.fn(t);
+  const F=an.kf;let tot=0;for(const f of F)tot+=(f.hold||0)+f.d;
+  let x=((t%tot)+tot)%tot;
+  for(let i=0;i<F.length;i++){
+    const f=F[i],n=F[(i+1)%F.length],h=f.hold||0;
+    if(x<h)return{p:f.p,c:f.hc||F[(i-1+F.length)%F.length].c};
+    x-=h;
+    if(x<f.d){const k=x/f.d;return{p:lerp(f.p,n.p,k*k*(3-2*k)),c:f.c}}
+    x-=f.d;
+  }
+  return{p:F[0].p,c:F[0].c};
+}
+const C={sk:'#f1c19c',sk2:'#d39b77',sh:'#2a9d8f',sh2:'#1f7a6f',le:'#3a2f52',le2:'#261e38',fo:'#ff4f2e',fo2:'#c9381c',ha:'#3b2a22'};
+const f1=n=>n.toFixed(1);
+function cap(a,b,r1,r2){
+  const dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy);
+  if(L<.6)return circ(a,Math.max(r1,r2));
+  const an=Math.atan2(dy,dx),ph=Math.acos(Math.max(-1,Math.min(1,(r1-r2)/L)));
+  const pt=(c,r,t)=>f1(c[0]+r*Math.cos(t))+' '+f1(c[1]+r*Math.sin(t));
+  return `M${pt(a,r1,an+ph)}L${pt(b,r2,an+ph)}A${r2} ${r2} 0 ${ph>Math.PI/2?1:0} 0 ${pt(b,r2,an-ph)}L${pt(a,r1,an-ph)}A${r1} ${r1} 0 ${ph<Math.PI/2?1:0} 0 ${pt(a,r1,an+ph)}Z`;
+}
+function circ(c,r){return `M${f1(c[0]-r)} ${f1(c[1])}a${r} ${r} 0 1 0 ${2*r} 0a${r} ${r} 0 1 0 ${-2*r} 0Z`}
+const mix=(a,b,k)=>[a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k];
+const unit=(a,b)=>{const x=b[0]-a[0],y=b[1]-a[1],m=Math.hypot(x,y)||1;return[x/m,y/m]};
+const PROF=[[0,17,14.5],[.22,16,14],[.48,13.5,12.5],[.8,17,14.5],[1,15.5,11]];
+function torso(P,w,s0,s1){
+  const u=unit(P.H,P.S),q=[-u[1],u[0]],hw=t=>{let i=0;while(i<PROF.length-2&&t>PROF[i+1][0])i++;const A=PROF[i],B=PROF[i+1],k=(t-A[0])/(B[0]-A[0]);return(A[1]+(B[1]-A[1])*k)*w+(A[2]+(B[2]-A[2])*k)*(1-w)};
+  const ts=[s0,...PROF.map(x=>x[0]).filter(x=>x>s0&&x<s1),s1],L=[],R=[];
+  for(const t of ts){const c=[P.H[0]+u[0]*60*t,P.H[1]+u[1]*60*t],h=hw(t);L.push(f1(c[0]+q[0]*h)+' '+f1(c[1]+q[1]*h));R.unshift(f1(c[0]-q[0]*h)+' '+f1(c[1]-q[1]*h))}
+  return 'M'+L.concat(R).join('L')+'Z';
+}
+function makeFig(svg,props){
+  svg.setAttribute('viewBox','0 0 300 240');
+  svg.innerHTML=`<g class="pr">${props||''}</g><g class="fg"></g>`;
+  const g=svg.querySelector('.fg'),pool=[];
+  return p=>{
+    const P=solve(p),w=p.w||0,front=w>.5,out=[];
+    const add=(d,f)=>out.push([d,f]);
+    const arm=(s,far)=>{const sk=far?C.sk2:C.sk;add(cap(P[s+'s'],P[s+'e'],6.2,5.2),sk);add(cap(P[s+'s'],mix(P[s+'s'],P[s+'e'],.4),8,7.2),far?C.sh2:C.sh);add(cap(P[s+'e'],P[s+'w'],5.2,4),sk);add(circ(P[s+'w'],4.8),sk)};
+    const leg=(s,far)=>{const le=far?C.le2:C.le,fd=unit(P[s+'n'],P[s+'t']);add(cap(P[s+'h'],P[s+'k'],10.5,7.6),le);add(cap(P[s+'k'],P[s+'n'],7.6,5.2),le);add(cap([P[s+'n'][0]-fd[0]*3,P[s+'n'][1]-fd[1]*3],P[s+'t'],5.6,4.4),far?C.fo2:C.fo)};
+    const up=unit(P.S,P.hd),fw=[-up[1],up[0]],k=1-w;
+    const neck=()=>add(cap(P.S,[P.S[0]+up[0]*10,P.S[1]+up[1]*10],5.6,5.2),C.sk2);
+    const body=()=>{add(torso(P,w,0,.36),C.le);add(torso(P,w,.3,1),C.sh)};
+    const head=()=>{
+      add(circ([P.hd[0]-fw[0]*2.4*k+up[0]*(1.8+.8*w),P.hd[1]-fw[1]*2.4*k+up[1]*(1.8+.8*w)],13.6),C.ha);
+      add(circ([P.hd[0]+fw[0]*1.8*k-up[0]*(.8+.4*w),P.hd[1]+fw[1]*1.8*k-up[1]*(.8+.4*w)],12),C.sk);
+      if(!front)add(circ([P.hd[0]-fw[0]*3+up[0]*4,P.hd[1]-fw[1]*3+up[1]*4],9.5),C.ha);
+      const ey=(o,v)=>add(circ([P.hd[0]+fw[0]*o+up[0]*v,P.hd[1]+fw[1]*o+up[1]*v],1.5),C.ha);
+      if(front){ey(-4.3,.6);ey(4.3,.6)}else ey(7.6,1.2);
+    };
+    if(front){
+      const raised=s=>P[s+'k'][1]<P[s+'h'][1]+26;
+      neck();['L','R'].filter(s=>!raised(s)).forEach(s=>leg(s));body();['L','R'].filter(raised).forEach(s=>leg(s));arm('L');arm('R');head();
+    }else{arm('L',1);leg('L',1);neck();body();leg('R');arm('R');head()}
+    while(pool.length<out.length){const e=document.createElementNS('http://www.w3.org/2000/svg','path');e.setAttribute('stroke-width','2.5');e.setAttribute('stroke-linejoin','round');g.appendChild(e);pool.push(e)}
+    pool.forEach((e,i)=>{const o=out[i];if(!o){e.setAttribute('d','');return}e.setAttribute('d',o[0]);e.setAttribute('fill',o[1]);e.setAttribute('stroke',o[1])});
+  };
+}
+
+/* ---------- animations ---------- */
+const FLOOR='<line class="fl" x1="18" y1="222" x2="282" y2="222"/>';
+const A={};
+const ST={x:146,y:130,t:180,h:180,La1:6,La2:10,Ra1:-2,Ra2:4,LlX:149,LlY:217,RlX:153,RlY:217};
+A.sq={props:FLOOR+'<path class="gh" d="M70 172h40M108 172v50M72 172v50M72 172v-52"/>',kf:[
+  {p:{...ST},hold:.5,d:1.8,c:'Hít vào, đẩy hông ra sau, tay ra trước'},
+  {p:{...ST,x:121,y:160,t:146,h:140,La1:90,La2:90,Ra1:86,Ra2:86},hold:.4,d:1.4,c:'Thở ra, đạp gót đứng lên, vươn tay'},
+  {p:{...ST,La1:178,La2:180,Ra1:174,Ra2:178,h:188},hold:.5,d:.9,c:'Hạ tay về, thả lỏng'}
+]};
+const PU={an:'Ln',ax:28,ay:212,t:128,h:134,Ll1:-52,Ll2:-52,Rl1:-52,Rl2:-52,LaX:204,LaY:138,RaX:200,RaY:138,Lab:-1,Rab:-1};
+A.pu={props:FLOOR+'<rect class="pp" x="194" y="140" width="90" height="8" rx="3"/><line class="pl" x1="204" y1="148" x2="204" y2="222"/><line class="pl" x1="274" y1="148" x2="274" y2="222"/>',kf:[
+  {p:PU,hold:.4,d:2,c:'Hít vào, gập khuỷu tay, hạ ngực'},
+  {p:{...PU,t:117,h:122,Ll1:-63,Ll2:-63,Rl1:-63,Rl2:-63},hold:.3,d:1.4,c:'Thở ra, đẩy mạnh về thẳng tay'}
+]};
+const TW={x:150,y:130,w:1,g:1,t:180,h:180,La1:140,La2:-95,Ra1:-140,Ra2:95,Ll1:3,Ll2:-1,Rl1:-3,Rl2:1,Ll1s:1,Rl1s:1,Ll2s:1,Rl2s:1};
+A.tw={props:FLOOR,kf:[
+  {p:TW,hold:.2,d:1,c:'Thở ra, khuỷu tay trái về gối phải'},
+  {p:{...TW,t:186,h:184,La1:-5,La2:-164,Ra1:-128,Ra2:100,Rl1:140,Rl1s:.6,Rl2:-12,Rl2s:.85,Ll1:5,Ll2:-3},hold:.3,d:.9,c:'Hít vào, hạ chân về'},
+  {p:TW,hold:.2,d:1,c:'Thở ra, chân trái chỉ nhấc thấp'},
+  {p:{...TW,t:175,h:176,La1:128,La2:-100,Ra1:16,Ra2:171,Ll1:-8,Ll1s:.76,Ll2:4,Rl1:-5,Rl2:3},hold:.3,d:.9,c:'Hít vào, hạ chân về'}
+]};
+const GB={an:'S',ax:92,ay:209,t:-90,h:-90,La1:90,La2:90,Ra1:90,Ra2:90,LlX:206,LlY:213,RlX:210,RlY:213};
+A.gb={props:'<rect class="pp" x="34" y="222" width="232" height="6" rx="3"/>',kf:[
+  {p:GB,hold:.5,d:1.4,c:'Thở ra, ấn gót, đẩy hông lên'},
+  {p:{...GB,t:-58},hold:1,hc:'Giữ 1 giây, siết mông',d:2,c:'Hít vào, hạ lưng từ từ'}
+]};
+A.cd={props:FLOOR,kf:[
+  {p:{...ST,La1:8,Ra1:4},hold:.5,d:3.5,c:'Hít vào thật sâu'},
+  {p:{...ST,La1:172,La2:178,Ra1:168,Ra2:176,h:186},hold:.5,d:4,c:'Thở ra thật chậm'}
+]};
+const sin=Math.sin,cos=Math.cos,TAU=2*Math.PI;
+A.w1={props:FLOOR+'<circle class="gh" cx="146" cy="70" r="13"/>',fn:t=>{const f=t/2.4*TAU;return{p:{...ST,sdx:6*cos(f),sdy:-6*sin(f),La1:4+5*cos(f),Ra1:0+5*cos(f)},c:'Vai đưa ra trước, lên, ra sau, xuống'}}};
+const FS={x:150,y:130,w:1,t:180,h:180,LlX:160,LlY:217,RlX:140,RlY:217,Rlb:1};
+A.w2={props:FLOOR,fn:t=>{const f=t/1.3*TAU;return{p:{...FS,LaX:240+9*cos(f),LaY:68+9*sin(f),RaX:60-9*cos(f),RaY:68+9*sin(f)},c:'Xoay tròn nhỏ, đều tay'}}};
+const hip=dir=>({props:FLOOR+'<ellipse class="gh" cx="150" cy="134" rx="26" ry="7"/>',fn:t=>{const f=dir*t/3.2*TAU;return{p:{...FS,x:150+8*cos(f),y:130+2*sin(f),t:180-5*cos(f),h:180+2*cos(f),La1:42,La2:-58,Ra1:-42,Ra2:58},c:dir>0?'Xoay hông chậm, nhẹ':'Đổi chiều, vẫn chậm và nhẹ'}}});
+A.w3=hip(1);A.w4=hip(-1);
+A.w5={props:FLOOR,fn:t=>{const f=t/1.15*TAU,l=Math.max(0,sin(f)),r=Math.max(0,-sin(f)),s=sin(f);return{p:{...ST,La1:-24*s,La2:-24*s+18,Ra1:24*s,Ra2:24*s+18,LlX:150+4*l,LlY:217-10*l,RlX:151+4*r,RlY:217-10*r,Lf:28*l,Rf:28*r},c:'Nhấc gót nhẹ, đánh tay tự nhiên'}}};
+
+/* ---------- content ---------- */
+const EX=[
+  {k:'sq',n:'Squat nông vươn tay',tg:'Đùi, mông, bắp tay, đốt mỡ toàn thân',tip:'Chỉ hạ nửa chừng, đạp bằng gót chân',hipTip:true,
+   st:[['Chuẩn bị','Hai chân rộng hơn vai một chút, mũi chân chếch ra ngoài 15 đến 30 độ để khớp háng trái trượt tự nhiên, không bị cấn. Hai tay thả lỏng.'],['Hạ xuống','Hít vào, đẩy hông ra sau như sắp ngồi lên ghế cao, đưa hai tay thẳng ra trước ngực. Chỉ hạ khoảng một nửa, dừng ngay trước khi háng trái thấy căng.'],['Đứng lên','Thở ra, đạp gót chân đứng thẳng dậy, vươn hai tay qua đầu, bắp tay sát mang tai, rồi hạ tay về.']],
+   hip:'Đau nhói ở nếp bẹn trái: chỉ hạ hông còn một nửa biên độ.'},
+  {k:'pu',n:'Chống đẩy nghiêng trên bàn',tg:'Bắp tay sau, vai, ngực, siết bụng',tip:'Khuỷu tay khép sát sườn, lưng thẳng',
+   st:[['Chuẩn bị','Đặt hai tay lên bàn chắc chắn, mép giường hoặc tường, rộng bằng vai. Lùi chân ra sau để người thành đường thẳng nghiêng 45 đến 60 độ.'],['Hạ xuống','Siết bụng và mông cho lưng không võng. Hít vào, gập khuỷu tay hạ ngực về phía bàn. Khuỷu tay khép sát mạn sườn, không bành ra hai bên.'],['Đẩy lên','Thở ra, đẩy mạnh bằng lòng bàn tay và bắp tay về tư thế thẳng tay.']]},
+  {k:'tw',n:'Xoay eo chạm gối',tg:'Mỡ bụng và hai bên hông',tip:'Chân trái chỉ nhấc thấp, cách sàn 10 đến 15 cm',hipTip:true,
+   st:[['Chuẩn bị','Đứng thẳng, chân rộng bằng hông. Hai tay đặt nhẹ sau đầu, mở rộng khuỷu tay, ưỡn ngực.'],['Sang phải','Thở ra, siết bụng, xoay thân trên sang phải, đưa khuỷu tay trái chéo về gối phải và nhấc chân phải lên. Chân trái làm trụ, hơi chùng gối.'],['Sang trái','Hít vào, hạ chân về rồi đổi bên. Chân trái chỉ nhấc bàn chân cách sàn 10 đến 15 cm, không cố kéo gối chạm khuỷu tay.']],
+   hip:'Đau háng trái: nhấc chân thấp hơn nữa. Vẫn đau thì để chân trái trên sàn, chỉ xoay thân trên.'},
+  {k:'gb',n:'Nâng hông (glute bridge)',tg:'Đùi sau, mông, giảm tải khớp háng',tip:'Ấn gót chân, giữ 1 giây ở điểm cao nhất',
+   st:[['Chuẩn bị','Nằm ngửa trên thảm, co gối, bàn chân phẳng rộng bằng hông, gót cách mông một gang tay. Tay duỗi dọc thân, úp lòng bàn tay.'],['Nâng lên','Thở ra, siết mông và bụng, ấn gót đẩy hông lên tới khi gối, hông, vai thành một đường thẳng. Không ưỡn quá cao.'],['Hạ xuống','Giữ 1 giây ở điểm cao nhất, hít vào rồi hạ lưng và mông từ từ xuống sàn.']]}
+];
+const WARM=[
+  {k:'w1',n:'Xoay vai',d:30,tx:'Đứng thẳng, xoay tròn khớp vai từ trước ra sau.'},
+  {k:'w2',n:'Xoay cánh tay',d:30,tx:'Giang ngang hai tay, xoay tròn cổ tay và cánh tay biên độ nhỏ.'},
+  {k:'w3',n:'Xoay hông',d:30,tx:'Chống tay lên hông, xoay tròn hông thật chậm và nhẹ.'},
+  {k:'w4',n:'Xoay hông chiều ngược lại',d:30,tx:'Vẫn chống hông, đổi chiều xoay, chậm và nhẹ.'},
+  {k:'w5',n:'Bước tại chỗ',d:60,tx:'Dậm chân tại chỗ, đánh tay tự nhiên. Chỉ nhấc gót nhẹ, không nâng cao gối.'}
+];
+
+/* ---------- storage & dates ---------- */
+let S={done:{},w:[],start:null,voice:true,sound:true};
+try{Object.assign(S,JSON.parse(localStorage.getItem('tap15')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('tap15',JSON.stringify(S))}catch(e){}};
+const p2=n=>String(n).padStart(2,'0');
+const key=d=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());
+const day0=d=>new Date(d.getFullYear(),d.getMonth(),d.getDate());
+const fromKey=k=>{const[a,b,c]=k.split('-').map(Number);return new Date(a,b-1,c)};
+const TET=new Date(2027,1,6);
+const today=()=>day0(new Date());
+if(!S.start){S.start=key(today());save()}
+const dd=(a,b)=>Math.round((b-a)/864e5);
+function streak(){let d=today(),n=0;if(!S.done[key(d)])d.setDate(d.getDate()-1);while(S.done[key(d)]){n++;d.setDate(d.getDate()-1)}return n}
+
+/* ---------- home ---------- */
+function renderStats(){
+  const t=today(),left=dd(t,TET),tot=Object.keys(S.done).filter(k=>S.done[k]).length;
+  $('stats').innerHTML=`<div><b>${left>0?left:0}</b><span>ngày tới Tết Đinh Mùi</span></div><div><b>${tot}</b><span>buổi đã tập</span></div><div><b>${streak()}</b><span>ngày liên tiếp</span></div>`;
+  $('todayMsg').textContent=S.done[key(t)]?'Hôm nay đã tập xong. Tập thêm thì cứ bấm.':'Hôm nay chưa tập. Chỉ 15 phút 20 giây thôi.';
+}
+function renderCal(){
+  const t=today(),st=fromKey(S.start),end=t>TET?t:TET;
+  const total=dd(st,TET),doneIn=Object.keys(S.done).filter(k=>S.done[k]&&fromKey(k)>=st&&fromKey(k)<TET).length;
+  $('prog').innerHTML=total>0?`<div class="row" style="justify-content:space-between;font-weight:700"><span>${doneIn}/${total} ngày</span><span>${Math.round(doneIn/total*100)}%</span></div><div class="bar"><i style="width:${Math.min(100,doneIn/total*100)}%"></i></div>`:'';
+  const s0=new Date(st);s0.setDate(s0.getDate()-((s0.getDay()+6)%7));
+  let h=['T2','T3','T4','T5','T6','T7','CN'].map(x=>`<div class="h">${x}</div>`).join('');
+  for(let d=new Date(s0);d<=end||d.getDay()!==1;d.setDate(d.getDate()+1)){
+    const k=key(d),c=[];
+    if(d<st)c.push('x');
+    if(S.done[k])c.push('d');else if(+d===+TET)c.push('tet');
+    if(+d===+t)c.push('td');
+    if(d>t&&!(+d===+TET))c.push('fu');
+    const lab=+d===+TET?'<small>Tết</small>':(d.getDate()===1||+d===+st)?`<small>th${d.getMonth()+1}</small>`:'';
+    h+=`<button data-k="${k}" class="${c.join(' ')}" ${d>t||d<st?'disabled':''} aria-label="${d.getDate()}/${d.getMonth()+1}${S.done[k]?', đã tập':''}">${d.getDate()}${lab}</button>`;
+  }
+  $('cal').innerHTML=h;
+}
+$('cal').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b||b.disabled)return;const k=b.dataset.k;if(S.done[k])delete S.done[k];else S.done[k]=true;save();renderCal();renderStats()});
+
+function renderW(){
+  const W=S.w.slice().sort((a,b)=>a.d<b.d?-1:1);
+  $('wu').hidden=!W.length;
+  const svg=$('wch');
+  if(W.length<2){svg.innerHTML='';svg.style.display='none';$('wsum').textContent=W.length?`Đã lưu ${W[0].kg} kg ngày ${fmt(W[0].d)}. Lưu thêm lần sau để thấy biểu đồ.`:'Chưa có số nào. Nhập cân nặng hôm nay để bắt đầu theo dõi.';$('wl').innerHTML='';return}
+  svg.style.display='block';
+  const f=W[0].kg,l=W[W.length-1].kg,ch=+(l-f).toFixed(1);
+  $('wsum').innerHTML=`Bắt đầu <b>${f} kg</b>, gần nhất <b>${l} kg</b>, ${ch<0?'đã giảm <b>'+(-ch)+' kg</b>':ch>0?'tăng '+ch+' kg':'chưa đổi'}.`;
+  const w=svg.clientWidth||600,H=160,pd=28,mn=Math.min(...W.map(x=>x.kg))-.5,mx=Math.max(...W.map(x=>x.kg))+.5;
+  const t0=fromKey(W[0].d),span=Math.max(1,dd(t0,fromKey(W[W.length-1].d)));
+  const X=x=>pd+dd(t0,fromKey(x.d))/span*(w-pd*2),Y=x=>12+(mx-x.kg)/(mx-mn)*(H-40);
+  svg.setAttribute('viewBox',`0 0 ${w} ${H}`);
+  svg.innerHTML=`<polyline points="${W.map(x=>X(x).toFixed(1)+','+Y(x).toFixed(1)).join(' ')}" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>`+W.map(x=>`<circle cx="${X(x).toFixed(1)}" cy="${Y(x).toFixed(1)}" r="5" fill="currentColor"/>`).join('')+
+   `<text x="${X(W[0])}" y="${H-6}" font-size="13" fill="var(--mute)" text-anchor="start">${fmt(W[0].d)}</text><text x="${X(W[W.length-1])}" y="${H-6}" font-size="13" fill="var(--mute)" text-anchor="end">${fmt(W[W.length-1].d)}</text>`;
+  $('wl').innerHTML=W.slice(-8).reverse().map(x=>`<span>${fmt(x.d)}: ${x.kg} kg</span>`).join('');
+}
+const fmt=k=>{const d=fromKey(k);return d.getDate()+'/'+(d.getMonth()+1)};
+$('wf').addEventListener('submit',e=>{e.preventDefault();const v=parseFloat(String($('wi').value).replace(',','.'));if(!(v>20&&v<250))return;const k=key(today());S.w=S.w.filter(x=>x.d!==k);S.w.push({d:k,kg:Math.round(v*10)/10});save();$('wi').value='';renderW()});
+$('wu').addEventListener('click',()=>{S.w.sort((a,b)=>a.d<b.d?-1:1);S.w.pop();save();renderW()});
+new ResizeObserver(()=>renderW()).observe($('wch').parentElement);
+
+/* cards */
+$('cards').innerHTML=`<article class="card"><svg data-an="w5" role="img" aria-label="Minh hoạ khởi động"></svg><h3>Khởi động 3 phút</h3><p class="tg">Làm nóng khớp vai, tay, hông</p><ol>${WARM.map(w=>`<li><b>${w.n}, ${w.d} giây</b>${w.tx}</li>`).join('')}</ol><div class="hip">Bước tại chỗ chỉ nhấc gót nhẹ để khớp háng trái làm quen từ từ.</div></article>`+
+ EX.map((e,i)=>`<article class="card"><svg data-an="${e.k}" role="img" aria-label="Minh hoạ ${e.n}"></svg><h3>${i+1}. ${e.n}</h3><p class="tg">${e.tg}</p><ol>${e.st.map(s=>`<li><b>${s[0]}</b>${s[1]}</li>`).join('')}</ol>${e.hip?`<div class="hip">${e.hip}</div>`:''}</article>`).join('');
+
+/* home figures animate only when visible */
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const homeFigs=[];
+const heroDraw=makeFig($('heroFig'),A.sq.props);homeFigs.push({el:$('heroFig'),an:A.sq,draw:heroDraw,vis:true});
+document.querySelectorAll('#cards svg[data-an]').forEach(el=>{const an=A[el.dataset.an];homeFigs.push({el,an,draw:makeFig(el,an.props),vis:false})});
+const io=new IntersectionObserver(es=>es.forEach(en=>{const f=homeFigs.find(x=>x.el===en.target);if(f)f.vis=en.isIntersecting}));
+homeFigs.forEach(f=>{io.observe(f.el);f.draw(sample(f.an,1.2).p)});
+const t00=performance.now();
+function homeLoop(now){if($('ses').hidden&&!reduce){const t=(now-t00)/1000;for(const f of homeFigs)if(f.vis)f.draw(sample(f.an,t).p)}requestAnimationFrame(homeLoop)}
+requestAnimationFrame(homeLoop);
+
+/* settings */
+$('cVoice').checked=S.voice;$('cSound').checked=S.sound;
+$('cVoice').onchange=e=>{S.voice=e.target.checked;save()};
+$('cSound').onchange=e=>{S.sound=e.target.checked;save()};
+
+/* ---------- audio ---------- */
+let ctx=null,voice=null,voiceKnown=false;
+function pickVoice(){
+  try{const vs=speechSynthesis.getVoices();if(!vs.length)return;voiceKnown=true;voice=vs.find(v=>/^vi/i.test(v.lang))||null;
+  $('voiceNote').textContent=voice?'':'Máy này chưa có giọng đọc tiếng Việt nên app chỉ kêu bíp. Có thể thêm giọng tiếng Việt trong cài đặt Trợ năng của điện thoại.'}catch(e){}
+}
+if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}else $('voiceNote').textContent='Trình duyệt này không hỗ trợ giọng đọc, app sẽ chỉ kêu bíp.';
+function say(t){
+  if(!S.voice||!('speechSynthesis' in window))return;
+  if(voiceKnown&&!voice)return;
+  try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='vi-VN';if(voice)u.voice=voice;u.rate=1.02;speechSynthesis.speak(u)}catch(e){}
+}
+function beep(f,d,v){
+  if(!S.sound||!ctx)return;
+  try{const n=ctx.currentTime,o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,n);g.gain.exponentialRampToValueAtTime(v||.35,n+.015);g.gain.exponentialRampToValueAtTime(.0001,n+d);o.connect(g).connect(ctx.destination);o.start(n);o.stop(n+d+.05)}catch(e){}
+}
+let wake=null;
+async function lockWake(){try{if('wakeLock' in navigator&&!$('ses').hidden)wake=await navigator.wakeLock.request('screen')}catch(e){wake=null}}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')lockWake()});
+
+/* ---------- session ---------- */
+function buildSteps(){
+  const s=[{ty:'prep',ti:'Sẵn sàng',sub:'Chuẩn bị khởi động',dur:10,an:'w1',tip:'Đứng thẳng, thả lỏng vai. Bắt đầu với xoay vai.',say:'Chuẩn bị. Mười giây nữa bắt đầu khởi động với xoay vai.'}];
+  WARM.forEach((w,i)=>s.push({ty:'warm',ti:w.n,sub:`Khởi động ${i+1}/5`,dur:w.d,an:w.k,tip:w.tx,say:w.n}));
+  s.push({ty:'prep',ti:'Chuẩn bị bài chính',sub:'Tiếp theo: '+EX[0].n,dur:10,an:'sq',tip:EX[0].st[0][1],say:'Xong khởi động. Chuẩn bị vào bài chính, động tác một, '+EX[0].n});
+  for(let r=1;r<=3;r++)EX.forEach((e,j)=>{
+    s.push({ty:'work',ti:e.n,sub:`Vòng ${r}/3, động tác ${j+1}/4`,dur:45,an:e.k,tip:e.hip||e.tip,hip:!!e.hip,say:`${e.n}. Vòng ${r}.`});
+    if(r===3&&j===3)s.push({ty:'cool',ti:'Thả lỏng',sub:'Sắp xong rồi',dur:15,an:'cd',tip:'Hít thở sâu, chậm. Lắc nhẹ tay chân.',say:'Thả lỏng, hít thở thật sâu.'});
+    else{const n=EX[(j+1)%4],gb=n.k==='gb';s.push({ty:'rest',ti:'Nghỉ 15 giây',sub:'Tiếp theo: '+n.n,dur:15,an:n.k,tip:gb?'Trải thảm, nằm ngửa sẵn sàng.':n.k==='pu'?'Đứng trước bàn hoặc tường, đặt tay sẵn.':n.st[0][1],say:`Nghỉ. Tiếp theo, ${n.n}.`})}
+  });
+  return s;
+}
+let steps=[],ses={i:0,t0:0,acc:0,run:false,bp:-1,ten:false},sDraw=null,sAn=null;
+const fmtT=s=>Math.floor(s/60)+':'+p2(Math.floor(s%60));
+const el=()=>ses.acc+(ses.run?(performance.now()-ses.t0)/1000:0);
+function setPlayIcon(){$('plI').setAttribute('d',ses.run?'M6 5h4v14H6zM14 5h4v14h-4z':'M8 5v14l11-7z');$('bPlay').setAttribute('aria-label',ses.run?'Tạm dừng':'Tiếp tục')}
+function setSnd(){const on=S.sound||S.voice;$('sndW').style.display=on?'':'none';$('sndX').style.display=on?'none':''}
+function goStep(i,carry,quiet){
+  ses.i=i;ses.acc=carry||0;ses.t0=performance.now();ses.bp=-1;ses.ten=false;
+  const st=steps[i];sAn=A[st.an];
+  $('ses').className='ses '+st.ty;
+  sDraw=makeFig($('sFig'),sAn.props);
+  $('sTi').textContent=st.ti;$('sSub').textContent=st.sub;
+  const tp=$('sTip');tp.textContent=st.tip||'';tp.className='tip'+(st.hip?' h':'');
+  $('segs').innerHTML=steps.map((x,j)=>`<i class="${j<i?'on':j===i?'cur':''}" style="flex:${x.dur}"></i>`).join('');
+  if(!quiet){beep(st.ty==='work'?988:740,.35);say(st.say)}
+}
+function startSes(){
+  try{if(!ctx){const C=window.AudioContext||window.webkitAudioContext;if(C)ctx=new C()}ctx&&ctx.resume()}catch(e){}
+  steps=buildSteps();$('ses').hidden=false;document.body.style.overflow='hidden';
+  ses.run=true;goStep(0);setPlayIcon();setSnd();lockWake();requestAnimationFrame(frame);
+}
+function pause(){if(!ses.run)return;ses.acc=el();ses.run=false;setPlayIcon();try{speechSynthesis.cancel()}catch(e){}}
+function resume(){if(ses.run)return;ses.t0=performance.now();ses.run=true;setPlayIcon();try{ctx&&ctx.resume()}catch(e){}}
+function close(){ses.run=false;$('ses').hidden=true;$('dQuit').hidden=true;$('dDone').hidden=true;document.body.style.overflow='';try{speechSynthesis.cancel()}catch(e){}try{wake&&wake.release()}catch(e){}wake=null;renderStats();renderCal()}
+function finish(){
+  ses.run=false;setPlayIcon();S.done[key(today())]=true;save();
+  const n=streak();$('doneTx').textContent=n>1?`Chuỗi ${n} ngày liên tiếp. Giữ nhịp này tới Tết nhé.`:'Ngày đầu tiên của chuỗi. Mai gặp lại nhé.';
+  $('dDone').hidden=false;beep(1047,.6);say('Hoàn thành. Bạn làm tốt lắm.');
+}
+function frame(){
+  if($('ses').hidden)return;
+  let e=el(),st=steps[ses.i];
+  while(e>=st.dur){
+    if(ses.i>=steps.length-1){$('sTm').textContent='0:00';$('sPg').style.width='100%';finish();return}
+    const over=e-st.dur;goStep(ses.i+1,over,over>1.5);e=el();st=steps[ses.i];
+  }
+  const rem=st.dur-e,s=Math.ceil(rem);
+  if(ses.run){
+    if(s<=3&&s>=1&&s!==ses.bp){ses.bp=s;beep(660,.15,.28)}
+    if(st.ty==='work'&&rem<=10&&!ses.ten){ses.ten=true;say('Còn mười giây')}
+  }
+  $('sTm').textContent=fmtT(s);
+  $('sPg').style.width=(e/st.dur*100).toFixed(1)+'%';
+  const left=steps.slice(ses.i).reduce((a,x)=>a+x.dur,0)-e;
+  $('sLeft').textContent='Còn '+fmtT(Math.ceil(left))+' cả buổi';
+  const sm=sample(sAn,e);sDraw(sm.p);
+  $('sCue').textContent=st.ty==='rest'||st.ty==='prep'?'Xem trước động tác':sm.c;
+  requestAnimationFrame(frame);
+}
+$('go').onclick=startSes;
+$('bPlay').onclick=()=>ses.run?pause():resume();
+$('bNext').onclick=()=>{if(ses.i<steps.length-1){goStep(ses.i+1);if(!ses.run)ses.acc=0}else{finish()}};
+$('bPrev').onclick=()=>{const back=el()<2&&ses.i>0?ses.i-1:ses.i;goStep(back);if(!ses.run)ses.acc=0};
+$('bX').onclick=()=>{pause();$('dQuit').hidden=false};
+$('qNo').onclick=()=>{$('dQuit').hidden=true;resume()};
+$('qYes').onclick=close;
+$('dOk').onclick=close;
+$('bSnd').onclick=()=>{const on=!(S.sound||S.voice);S.sound=S.voice=on;save();$('cVoice').checked=$('cSound').checked=on;setSnd();if(!on)try{speechSynthesis.cancel()}catch(e){}};
+document.addEventListener('keydown',e=>{if($('ses').hidden)return;if(e.key===' '){e.preventDefault();ses.run?pause():resume()}else if(e.key==='ArrowRight')$('bNext').click();else if(e.key==='ArrowLeft')$('bPrev').click();else if(e.key==='Escape')$('bX').click()});
+
+renderStats();renderCal();renderW();
+}
+</script>
+</body>
+</html>
