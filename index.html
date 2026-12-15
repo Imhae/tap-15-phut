@@ -106,7 +106,7 @@ footer{color:var(--mute);font-size:14px;padding:36px 0 max(36px,env(safe-area-in
   <div class="wrap hg">
     <div class="ht">
       <h1>15 phút mỗi ngày, gọn dần tới Tết</h1>
-      <p class="lede">3 phút khởi động, rồi 4 động tác lặp 3 vòng: 45 giây tập, 15 giây nghỉ. Mọi động tác đã chỉnh nhẹ cho khớp háng trái.</p>
+      <p class="lede">3 phút khởi động, rồi 4 động tác lặp 3 vòng: 45 giây tập, 15 giây nghỉ. Mỗi ngày một bộ động tác khác, tất cả đã chỉnh nhẹ cho khớp háng trái.</p>
     </div>
     <svg id="heroFig" class="hf" role="img" aria-label="Hình người minh hoạ động tác squat nông vươn tay"></svg>
     <div class="hb">
@@ -120,13 +120,14 @@ footer{color:var(--mute);font-size:14px;padding:36px 0 max(36px,env(safe-area-in
 <main class="wrap">
   <section>
     <h2>Một buổi tập gồm gì</h2>
-    <p class="sd">Bấm bắt đầu rồi đặt điện thoại ở chỗ dễ nhìn. App tự chuyển động tác, đọc hướng dẫn và kêu bíp 3 giây trước khi đổi.</p>
+    <p class="sd">Bấm bắt đầu rồi đặt điện thoại ở chỗ dễ nhìn. App tự chuyển động tác, đọc tên động tác và kêu bíp 3 giây trước khi đổi. Cast lên TV vẫn nghe được tiếng.</p>
     <div class="tl"><div class="w">Khởi động<small>3 phút</small></div><div class="r">Vòng 1<small>4 phút</small></div><div class="r">Vòng 2<small>4 phút</small></div><div class="r">Vòng 3<small>4 phút</small></div></div>
   </section>
 
   <section>
-    <h2>Từng động tác</h2>
-    <p class="sd">Xem hình động trước khi tập lần đầu. Làm chậm, đúng tư thế quan trọng hơn làm nhanh.</p>
+    <h2>Bài hôm nay</h2>
+    <p class="sd">Mỗi ngày app tự đổi sang bộ 4 động tác khác, xoay vòng trong 12 động tác. Tất cả đều nhẹ cho khớp háng trái. Xem hình động trước khi tập, làm chậm và đúng tư thế quan trọng hơn làm nhanh.</p>
+    <div class="row" style="margin:-6px 0 18px"><button class="btn g" id="shuf" type="button">Đổi bộ động tác khác</button><span id="tmr" style="color:var(--mute);font-size:14px"></span></div>
     <div class="cards" id="cards"></div>
   </section>
 
@@ -164,9 +165,8 @@ footer{color:var(--mute);font-size:14px;padding:36px 0 max(36px,env(safe-area-in
 
   <section>
     <h2>Cài đặt</h2>
-    <label class="sw"><input type="checkbox" id="cVoice"> Đọc hướng dẫn bằng giọng nói</label>
+    <label class="sw"><input type="checkbox" id="cVoice"> Đọc tên động tác bằng giọng nói</label>
     <label class="sw"><input type="checkbox" id="cSound"> Tiếng bíp khi đổi động tác</label>
-    <p class="sd" id="voiceNote" style="margin-top:6px"></p>
   </section>
 </main>
 <footer class="wrap">Lịch tập và cân nặng lưu ngay trong trình duyệt của máy này. Mở bằng cùng một máy và cùng trình duyệt để giữ dữ liệu.</footer>
@@ -326,6 +326,36 @@ A.gb={props:'<rect class="pp" x="34" y="222" width="232" height="6" rx="3"/>',kf
   {p:GB,hold:.5,d:1.4,c:'Thở ra, ấn gót, đẩy hông lên'},
   {p:{...GB,t:-58},hold:1,hc:'Giữ 1 giây, siết mông',d:2,c:'Hít vào, hạ lưng từ từ'}
 ]};
+const MAT='<rect class="pp" x="34" y="222" width="232" height="6" rx="3"/>';
+const PN={x:146,y:134,t:182,h:180,La1:25,La2:165,Ra1:20,Ra2:160,LlX:140,LlY:217,RlX:156,RlY:217};
+A.pn={props:FLOOR,kf:[
+  {p:PN,hold:.1,d:.3,c:'Thở ra, đấm tay phải'},
+  {p:{...PN,y:131,t:178,Ra1:90,Ra2:90},hold:.1,d:.3,c:'Thu tay về trước cằm'},
+  {p:PN,hold:.1,d:.3,c:'Thở ra, đấm tay trái'},
+  {p:{...PN,y:131,t:178,La1:90,La2:90},hold:.1,d:.3,c:'Thu tay về trước cằm'}
+]};
+const KB={x:132,y:146,t:130,h:120,La1:-55,La2:5,Ra1:-60,Ra2:0,LlX:148,LlY:217,RlX:152,RlY:217};
+A.kb={props:FLOOR,kf:[
+  {p:KB,hold:.3,d:1,c:'Thở ra, duỗi thẳng tay ra sau'},
+  {p:{...KB,La2:-55,Ra2:-60},hold:.6,hc:'Giữ 1 giây, siết bắp tay sau',d:1.2,c:'Hít vào, gập tay về'}
+]};
+const SC={...ST,La1:172,La2:178,Ra1:168,Ra2:176,h:184};
+A.sc={props:FLOOR,kf:[
+  {p:SC,hold:.2,d:.9,c:'Thở ra, siết bụng, kéo khuỷu tay xuống'},
+  {p:{...SC,y:134,t:166,h:150,La1:35,La2:165,Ra1:30,Ra2:160},hold:.4,d:1,c:'Hít vào, vươn tay lên cao'}
+]};
+const CR={an:'H',ax:150,ay:209,t:-90,h:-90,La1:90,La2:90,Ra1:90,Ra2:90,LlX:206,LlY:213,RlX:210,RlY:213};
+A.cr={props:MAT,kf:[
+  {p:CR,hold:.4,d:1,c:'Thở ra, nâng vai, với tay về gối'},
+  {p:{...CR,t:-114,h:-128,La1:102,La2:100,Ra1:100,Ra2:98},hold:.6,hc:'Giữ 1 giây',d:1.4,c:'Hít vào, hạ vai xuống chậm'}
+]};
+const BD={x:112,y:165,t:90,h:96,LaX:198,LaY:219,Ra1:23,Ra2:23,Ll1:0,Ll2:-90,Rl1:4,Rl2:-88,Ll1s:1.1,Rl1s:1.1,Lf:-60,Rf:-60};
+A.bd={props:MAT,kf:[
+  {p:BD,hold:.3,d:1.1,c:'Thở ra, duỗi tay phải, chân trái'},
+  {p:{...BD,Ra1:92,Ra2:90,Ll1:-86,Ll2:-88,Ll1s:1},hold:1,hc:'Giữ 1 giây, lưng phẳng',d:1,c:'Hít vào, thu về'},
+  {p:BD,hold:.3,d:1.1,c:'Thở ra, duỗi tay trái, chân phải'},
+  {p:{...BD,LaX:250,LaY:160,Rl1:-86,Rl2:-88,Rl1s:1},hold:1,hc:'Giữ 1 giây, lưng phẳng',d:1,c:'Hít vào, thu về'}
+]};
 A.cd={props:FLOOR,kf:[
   {p:{...ST,La1:8,Ra1:4},hold:.5,d:3.5,c:'Hít vào thật sâu'},
   {p:{...ST,La1:172,La2:178,Ra1:168,Ra2:176,h:186},hold:.5,d:4,c:'Thở ra thật chậm'}
@@ -336,21 +366,62 @@ const FS={x:150,y:130,w:1,t:180,h:180,LlX:160,LlY:217,RlX:140,RlY:217,Rlb:1};
 A.w2={props:FLOOR,fn:t=>{const f=t/1.3*TAU;return{p:{...FS,LaX:240+9*cos(f),LaY:68+9*sin(f),RaX:60-9*cos(f),RaY:68+9*sin(f)},c:'Xoay tròn nhỏ, đều tay'}}};
 const hip=dir=>({props:FLOOR+'<ellipse class="gh" cx="150" cy="134" rx="26" ry="7"/>',fn:t=>{const f=dir*t/3.2*TAU;return{p:{...FS,x:150+8*cos(f),y:130+2*sin(f),t:180-5*cos(f),h:180+2*cos(f),La1:42,La2:-58,Ra1:-42,Ra2:58},c:dir>0?'Xoay hông chậm, nhẹ':'Đổi chiều, vẫn chậm và nhẹ'}}});
 A.w3=hip(1);A.w4=hip(-1);
+const SS={...FS,La1:12,La2:6,Ra1:-12,Ra2:-6};
+A.ss={props:FLOOR,kf:[
+  {p:SS,hold:.15,d:.7,c:'Bước chân phải ra, vươn tay lên'},
+  {p:{...SS,x:138,y:136,RlX:110,La1:150,La2:162,Ra1:-150,Ra2:-162},hold:.25,d:.7,c:'Thu chân về, hạ tay'},
+  {p:SS,hold:.15,d:.7,c:'Bước chân trái ra, ngắn hơn'},
+  {p:{...SS,x:160,y:134,LlX:184,La1:150,La2:162,Ra1:-150,Ra2:-162},hold:.25,d:.7,c:'Thu chân về, hạ tay'}
+]};
+const OP={...FS,La1:95,La2:178,Ra1:-95,Ra2:-178};
+A.op={props:FLOOR,kf:[
+  {p:OP,hold:.3,d:1.2,c:'Thở ra, đẩy hai tay lên cao'},
+  {p:{...OP,La1:165,La2:172,Ra1:-165,Ra2:-172},hold:.3,d:1.5,c:'Hít vào, hạ khuỷu tay về ngang vai'}
+]};
+const SB={...FS,La1:8,La2:4,Ra1:-8,Ra2:-4};
+A.sb={props:FLOOR,kf:[
+  {p:SB,hold:.2,d:1.3,c:'Thở ra, nghiêng sang phải, tay trái qua đầu'},
+  {p:{...SB,x:154,t:200,h:204,La1:205,La2:228,Ra1:-4,Ra2:-2},hold:.6,d:1.1,c:'Hít vào, về giữa'},
+  {p:SB,hold:.2,d:1.3,c:'Thở ra, nghiêng sang trái, tay phải qua đầu'},
+  {p:{...SB,x:146,t:160,h:156,Ra1:-205,Ra2:-228,La1:4,La2:2},hold:.6,d:1.1,c:'Hít vào, về giữa'}
+]};
 A.w5={props:FLOOR,fn:t=>{const f=t/1.15*TAU,l=Math.max(0,sin(f)),r=Math.max(0,-sin(f)),s=sin(f);return{p:{...ST,La1:-24*s,La2:-24*s+18,Ra1:24*s,Ra2:24*s+18,LlX:150+4*l,LlY:217-10*l,RlX:151+4*r,RlY:217-10*r,Lf:28*l,Rf:28*r},c:'Nhấc gót nhẹ, đánh tay tự nhiên'}}};
 
 /* ---------- content ---------- */
-const EX=[
+const EXL=[
   {k:'sq',n:'Squat nông vươn tay',tg:'Đùi, mông, bắp tay, đốt mỡ toàn thân',tip:'Chỉ hạ nửa chừng, đạp bằng gót chân',hipTip:true,
    st:[['Chuẩn bị','Hai chân rộng hơn vai một chút, mũi chân chếch ra ngoài 15 đến 30 độ để khớp háng trái trượt tự nhiên, không bị cấn. Hai tay thả lỏng.'],['Hạ xuống','Hít vào, đẩy hông ra sau như sắp ngồi lên ghế cao, đưa hai tay thẳng ra trước ngực. Chỉ hạ khoảng một nửa, dừng ngay trước khi háng trái thấy căng.'],['Đứng lên','Thở ra, đạp gót chân đứng thẳng dậy, vươn hai tay qua đầu, bắp tay sát mang tai, rồi hạ tay về.']],
    hip:'Đau nhói ở nếp bẹn trái: chỉ hạ hông còn một nửa biên độ.'},
-  {k:'pu',n:'Chống đẩy nghiêng trên bàn',tg:'Bắp tay sau, vai, ngực, siết bụng',tip:'Khuỷu tay khép sát sườn, lưng thẳng',
+  {k:'pu',prep:'Đứng trước bàn hoặc tường, đặt tay sẵn.',n:'Chống đẩy nghiêng trên bàn',tg:'Bắp tay sau, vai, ngực, siết bụng',tip:'Khuỷu tay khép sát sườn, lưng thẳng',
    st:[['Chuẩn bị','Đặt hai tay lên bàn chắc chắn, mép giường hoặc tường, rộng bằng vai. Lùi chân ra sau để người thành đường thẳng nghiêng 45 đến 60 độ.'],['Hạ xuống','Siết bụng và mông cho lưng không võng. Hít vào, gập khuỷu tay hạ ngực về phía bàn. Khuỷu tay khép sát mạn sườn, không bành ra hai bên.'],['Đẩy lên','Thở ra, đẩy mạnh bằng lòng bàn tay và bắp tay về tư thế thẳng tay.']]},
   {k:'tw',n:'Xoay eo chạm gối',tg:'Mỡ bụng và hai bên hông',tip:'Chân trái chỉ nhấc thấp, cách sàn 10 đến 15 cm',hipTip:true,
    st:[['Chuẩn bị','Đứng thẳng, chân rộng bằng hông. Hai tay đặt nhẹ sau đầu, mở rộng khuỷu tay, ưỡn ngực.'],['Sang phải','Thở ra, siết bụng, xoay thân trên sang phải, đưa khuỷu tay trái chéo về gối phải và nhấc chân phải lên. Chân trái làm trụ, hơi chùng gối.'],['Sang trái','Hít vào, hạ chân về rồi đổi bên. Chân trái chỉ nhấc bàn chân cách sàn 10 đến 15 cm, không cố kéo gối chạm khuỷu tay.']],
    hip:'Đau háng trái: nhấc chân thấp hơn nữa. Vẫn đau thì để chân trái trên sàn, chỉ xoay thân trên.'},
-  {k:'gb',n:'Nâng hông (glute bridge)',tg:'Đùi sau, mông, giảm tải khớp háng',tip:'Ấn gót chân, giữ 1 giây ở điểm cao nhất',
-   st:[['Chuẩn bị','Nằm ngửa trên thảm, co gối, bàn chân phẳng rộng bằng hông, gót cách mông một gang tay. Tay duỗi dọc thân, úp lòng bàn tay.'],['Nâng lên','Thở ra, siết mông và bụng, ấn gót đẩy hông lên tới khi gối, hông, vai thành một đường thẳng. Không ưỡn quá cao.'],['Hạ xuống','Giữ 1 giây ở điểm cao nhất, hít vào rồi hạ lưng và mông từ từ xuống sàn.']]}
+  {k:'gb',prep:'Trải thảm, nằm ngửa sẵn sàng.',n:'Nâng hông (glute bridge)',tg:'Đùi sau, mông, giảm tải khớp háng',tip:'Ấn gót chân, giữ 1 giây ở điểm cao nhất',
+   st:[['Chuẩn bị','Nằm ngửa trên thảm, co gối, bàn chân phẳng rộng bằng hông, gót cách mông một gang tay. Tay duỗi dọc thân, úp lòng bàn tay.'],['Nâng lên','Thở ra, siết mông và bụng, ấn gót đẩy hông lên tới khi gối, hông, vai thành một đường thẳng. Không ưỡn quá cao.'],['Hạ xuống','Giữ 1 giây ở điểm cao nhất, hít vào rồi hạ lưng và mông từ từ xuống sàn.']]},
+  {k:'pn',n:'Đấm thẳng nhún gối',tg:'Bắp tay, vai, đốt mỡ toàn thân',tip:'Đấm nhanh, gối luôn hơi chùng, không bật nhảy',
+   st:[['Chuẩn bị','Đứng chân trước chân sau, rộng bằng vai, gối hơi chùng. Hai tay nắm hờ, đưa lên trước cằm.'],['Đấm','Thở ra, đấm thẳng tay phải ra trước ngang vai rồi thu về, đổi tay trái. Vai thả lỏng, bụng siết nhẹ.'],['Nhún','Nhún gối nhẹ theo nhịp đấm. Gót chân không rời sàn, không bật nhảy.']]},
+  {k:'ss',n:'Bước ngang vươn tay',tg:'Đùi, mông, bắp tay, tim mạch',tip:'Bước sang trái ngắn hơn bên phải',
+   st:[['Chuẩn bị','Đứng thẳng, hai chân gần nhau, tay thả lỏng.'],['Bước ra','Bước chân phải sang ngang rộng hơn vai, gối hơi chùng, đồng thời vươn hai tay lên cao thành hình chữ V.'],['Thu về','Thu chân về, hạ tay rồi đổi bên. Bước sang trái ngắn hơn, chỉ rộng bằng vai.']],
+   hip:'Háng trái căng khi bước sang trái: bước ngắn lại, hoặc chỉ chạm mũi chân trái tại chỗ.'},
+  {k:'kb',n:'Duỗi tay ra sau',tg:'Bắp tay sau, vai sau',tip:'Khuỷu tay giữ yên, chỉ cẳng tay chuyển động',prep:'Lấy sẵn 2 chai nước nếu có.',
+   st:[['Chuẩn bị','Cầm 2 chai nước nếu có. Chân rộng bằng hông, gối hơi chùng, đẩy hông ra sau, ngả thân trước khoảng 45 độ, lưng thẳng.'],['Duỗi','Kẹp khuỷu tay sát sườn. Thở ra, duỗi thẳng cẳng tay ra sau, siết bắp tay sau 1 giây.'],['Gập về','Hít vào, gập tay về từ từ. Khuỷu tay không đưa lên xuống.']]},
+  {k:'op',n:'Đẩy tay qua đầu',tg:'Vai, bắp tay, lưng trên',tip:'Siết bụng, không ưỡn lưng',prep:'Lấy sẵn 2 chai nước nếu có.',
+   st:[['Chuẩn bị','Cầm 2 chai nước nếu có. Đứng chân rộng bằng hông, đưa khuỷu tay ngang vai, cẳng tay dựng thẳng.'],['Đẩy lên','Thở ra, đẩy hai tay thẳng lên cao qua đầu, siết bụng.'],['Hạ xuống','Hít vào, hạ tay chậm về ngang vai.']]},
+  {k:'sb',n:'Nghiêng người sang bên',tg:'Mỡ hai bên hông, eo',tip:'Nghiêng sang ngang, không đổ người ra trước',
+   st:[['Chuẩn bị','Đứng chân rộng bằng hông, gối hơi chùng, tay thả dọc thân.'],['Nghiêng','Thở ra, nghiêng thân sang phải, tay trái vươn qua đầu, tay phải trượt dọc đùi. Cảm giác căng ở hông trái.'],['Đổi bên','Hít vào về giữa rồi nghiêng sang trái. Hông giữ yên, chỉ thân trên nghiêng.']]},
+  {k:'sc',n:'Gập bụng đứng kéo tay',tg:'Bụng trên, bụng dưới',tip:'Kéo khuỷu tay xuống bằng sức bụng',
+   st:[['Chuẩn bị','Đứng chân rộng bằng hông, vươn hai tay thẳng lên cao.'],['Gập','Thở ra, siết bụng, cúi nhẹ thân trên, kéo hai khuỷu tay xuống ngang sườn như đang kéo dây.'],['Vươn lên','Hít vào, vươn tay lên cao lại. Không nhấc chân nên rất nhẹ cho háng.']]},
+  {k:'cr',n:'Gập bụng nằm với tay',tg:'Bụng trên',tip:'Chỉ nâng vai, cổ thả lỏng',prep:'Trải thảm, nằm ngửa, co gối.',
+   st:[['Chuẩn bị','Nằm ngửa, co gối, bàn chân đặt phẳng trên sàn rộng bằng hông, hai tay duỗi dọc thân.'],['Nâng vai','Thở ra, siết bụng, nâng đầu và vai khỏi sàn, với hai tay về phía gối. Giữ 1 giây.'],['Hạ xuống','Hít vào, hạ vai xuống chậm. Cằm cách ngực một nắm tay, không kéo cổ.']]},
+  {k:'bd',n:'Duỗi tay chân đối diện',tg:'Bụng, lưng dưới, mông',tip:'Lưng phẳng như mặt bàn, chân chỉ duỗi ngang hông',prep:'Trải thảm, quỳ bốn điểm.',
+   st:[['Chuẩn bị','Quỳ bốn điểm trên thảm, tay dưới vai, gối dưới hông, lưng phẳng.'],['Duỗi','Thở ra, duỗi tay phải ra trước và chân trái ra sau, cao ngang lưng. Giữ 1 giây.'],['Đổi bên','Hít vào thu về, rồi duỗi tay trái và chân phải.']],
+   hip:'Háng trái khó chịu khi duỗi chân trái: chỉ trượt mũi chân trái ra sau trên sàn, không nhấc cao.'}
 ];
+const EXALL=Object.fromEntries(EXL.map(e=>[e.k,e]));
+const SLOTS=[['sq','pn','ss'],['pu','kb','op'],['tw','sb','sc'],['gb','cr','bd']];
+const BASE=new Date(2026,11,14);
+let EX=[];
 const WARM=[
   {k:'w1',n:'Xoay vai',d:30,tx:'Đứng thẳng, xoay tròn khớp vai từ trước ra sau.'},
   {k:'w2',n:'Xoay cánh tay',d:30,tx:'Giang ngang hai tay, xoay tròn cổ tay và cánh tay biên độ nhỏ.'},
@@ -360,7 +431,7 @@ const WARM=[
 ];
 
 /* ---------- storage & dates ---------- */
-let S={done:{},w:[],start:null,voice:true,sound:true};
+let S={done:{},w:[],start:null,voice:true,sound:true,ofs:{}};
 try{Object.assign(S,JSON.parse(localStorage.getItem('tap15')||'{}'))}catch(e){}
 const save=()=>{try{localStorage.setItem('tap15',JSON.stringify(S))}catch(e){}};
 const p2=n=>String(n).padStart(2,'0');
@@ -371,6 +442,7 @@ const TET=new Date(2027,1,6);
 const today=()=>day0(new Date());
 if(!S.start){S.start=key(today());save()}
 const dd=(a,b)=>Math.round((b-a)/864e5);
+function planFor(d){const n=dd(BASE,d)+((S.ofs||{})[key(d)]||0),c=Math.floor(n/3);return SLOTS.map((o,i)=>EXALL[o[(((n+i*c)%3)+3)%3]])}
 function streak(){let d=today(),n=0;if(!S.done[key(d)])d.setDate(d.getDate()-1);while(S.done[key(d)]){n++;d.setDate(d.getDate()-1)}return n}
 
 /* ---------- home ---------- */
@@ -419,17 +491,24 @@ $('wf').addEventListener('submit',e=>{e.preventDefault();const v=parseFloat(Stri
 $('wu').addEventListener('click',()=>{S.w.sort((a,b)=>a.d<b.d?-1:1);S.w.pop();save();renderW()});
 new ResizeObserver(()=>renderW()).observe($('wch').parentElement);
 
-/* cards */
-$('cards').innerHTML=`<article class="card"><svg data-an="w5" role="img" aria-label="Minh hoạ khởi động"></svg><h3>Khởi động 3 phút</h3><p class="tg">Làm nóng khớp vai, tay, hông</p><ol>${WARM.map(w=>`<li><b>${w.n}, ${w.d} giây</b>${w.tx}</li>`).join('')}</ol><div class="hip">Bước tại chỗ chỉ nhấc gót nhẹ để khớp háng trái làm quen từ từ.</div></article>`+
- EX.map((e,i)=>`<article class="card"><svg data-an="${e.k}" role="img" aria-label="Minh hoạ ${e.n}"></svg><h3>${i+1}. ${e.n}</h3><p class="tg">${e.tg}</p><ol>${e.st.map(s=>`<li><b>${s[0]}</b>${s[1]}</li>`).join('')}</ol>${e.hip?`<div class="hip">${e.hip}</div>`:''}</article>`).join('');
-
-/* home figures animate only when visible */
+/* plan, cards, figures */
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const homeFigs=[];
-const heroDraw=makeFig($('heroFig'),A.sq.props);homeFigs.push({el:$('heroFig'),an:A.sq,draw:heroDraw,vis:true});
-document.querySelectorAll('#cards svg[data-an]').forEach(el=>{const an=A[el.dataset.an];homeFigs.push({el,an,draw:makeFig(el,an.props),vis:false})});
+let homeFigs=[];
 const io=new IntersectionObserver(es=>es.forEach(en=>{const f=homeFigs.find(x=>x.el===en.target);if(f)f.vis=en.isIntersecting}));
-homeFigs.forEach(f=>{io.observe(f.el);f.draw(sample(f.an,1.2).p)});
+function renderPlan(){
+  EX=planFor(today());
+  $('cards').innerHTML=EX.map((e,i)=>`<article class="card"><svg data-an="${e.k}" role="img" aria-label="Minh hoạ ${e.n}"></svg><h3>${i+1}. ${e.n}</h3><p class="tg">${e.tg}</p><ol>${e.st.map(s=>`<li><b>${s[0]}</b>${s[1]}</li>`).join('')}</ol>${e.hip?`<div class="hip">${e.hip}</div>`:''}</article>`).join('')+
+   `<article class="card"><svg data-an="w5" role="img" aria-label="Minh hoạ khởi động"></svg><h3>Khởi động 3 phút</h3><p class="tg">Làm nóng khớp vai, tay, hông. Giống nhau mỗi ngày</p><ol>${WARM.map(w=>`<li><b>${w.n}, ${w.d} giây</b>${w.tx}</li>`).join('')}</ol><div class="hip">Bước tại chỗ chỉ nhấc gót nhẹ để khớp háng trái làm quen từ từ.</div></article>`;
+  const tm=new Date(today());tm.setDate(tm.getDate()+1);
+  $('tmr').textContent='Ngày mai: '+planFor(tm).map(e=>e.n).join(', ');
+  io.disconnect();homeFigs=[];
+  const hf=$('heroFig');hf.setAttribute('aria-label','Hình người minh hoạ động tác '+EX[0].n);
+  homeFigs.push({el:hf,an:A[EX[0].k],draw:makeFig(hf,A[EX[0].k].props),vis:true});
+  document.querySelectorAll('#cards svg[data-an]').forEach(el=>{const an=A[el.dataset.an];homeFigs.push({el,an,draw:makeFig(el,an.props),vis:false})});
+  homeFigs.forEach(f=>{io.observe(f.el);f.draw(sample(f.an,1.2).p)});
+}
+$('shuf').onclick=()=>{const k=key(today());S.ofs=S.ofs||{};S.ofs[k]=(S.ofs[k]||0)+1;save();renderPlan()};
+renderPlan();
 const t00=performance.now();
 function homeLoop(now){if($('ses').hidden&&!reduce){const t=(now-t00)/1000;for(const f of homeFigs)if(f.vis)f.draw(sample(f.an,t).p)}requestAnimationFrame(homeLoop)}
 requestAnimationFrame(homeLoop);
@@ -439,35 +518,34 @@ $('cVoice').checked=S.voice;$('cSound').checked=S.sound;
 $('cVoice').onchange=e=>{S.voice=e.target.checked;save()};
 $('cSound').onchange=e=>{S.sound=e.target.checked;save()};
 
-/* ---------- audio ---------- */
-let ctx=null,voice=null,voiceKnown=false;
-function pickVoice(){
-  try{const vs=speechSynthesis.getVoices();if(!vs.length)return;voiceKnown=true;voice=vs.find(v=>/^vi/i.test(v.lang))||null;
-  $('voiceNote').textContent=voice?'':'Máy này chưa có giọng đọc tiếng Việt nên app chỉ kêu bíp. Có thể thêm giọng tiếng Việt trong cài đặt Trợ năng của điện thoại.'}catch(e){}
+/* ---------- audio: one mp3 sprite played by an <audio> element, so casting and silent mode keep the sound ---------- */
+const SPR={"b1":[0.6,1.0],"b2":[1.35,1.75],"tk":[2.1,2.3],"end":[2.65,3.3],"n_sq":[3.65,5.562],"n_pu":[5.912,7.446],"n_tw":[7.796,9.18],"n_gb":[9.53,10.245],"n_pn":[10.595,12.173],"n_ss":[12.523,14.068],"n_kb":[14.418,15.79],"n_op":[16.14,17.434],"n_sb":[17.784,19.162],"n_sc":[19.512,21.275],"n_cr":[21.625,24.007],"n_bd":[24.357,25.852],"n_w1":[26.202,26.95],"n_w2":[27.3,28.374],"n_w3":[28.724,29.515],"n_w4":[29.865,31.483],"n_w5":[31.833,32.832],"v1":[33.182,33.768],"v2":[34.118,34.849],"v3":[35.199,35.87],"rest":[36.22,37.575],"ten":[37.925,38.817],"prep":[39.167,42.828],"main":[43.178,46.912],"cool":[47.262,49.351],"done":[49.701,51.958]};
+const BEEPS=['b1','b2','tk','end'];
+const au=new Audio('voice.mp3');au.preload='auto';
+try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+let q=[],stopAt=0;
+function clip(){
+  const id=q.shift();if(!id){au.pause();return}
+  const r=SPR[id];stopAt=r[1];
+  const go=()=>{try{au.currentTime=r[0]}catch(e){}const p=au.play();if(p&&p.catch)p.catch(()=>{})};
+  if(au.readyState<1){const p=au.play();if(p&&p.catch)p.catch(()=>{});au.addEventListener('loadedmetadata',go,{once:true})}else go();
 }
-if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}else $('voiceNote').textContent='Trình duyệt này không hỗ trợ giọng đọc, app sẽ chỉ kêu bíp.';
-function say(t){
-  if(!S.voice||!('speechSynthesis' in window))return;
-  if(voiceKnown&&!voice)return;
-  try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='vi-VN';if(voice)u.voice=voice;u.rate=1.02;speechSynthesis.speak(u)}catch(e){}
-}
-function beep(f,d,v){
-  if(!S.sound||!ctx)return;
-  try{const n=ctx.currentTime,o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,n);g.gain.exponentialRampToValueAtTime(v||.35,n+.015);g.gain.exponentialRampToValueAtTime(.0001,n+d);o.connect(g).connect(ctx.destination);o.start(n);o.stop(n+d+.05)}catch(e){}
-}
+setInterval(()=>{if(!au.paused&&au.currentTime>=stopAt){if(q.length)clip();else au.pause()}},40);
+function say(ids){q=ids.filter(id=>BEEPS.includes(id)?S.sound:S.voice);if(q.length)clip();else au.pause()}
+function hush(){q=[];au.pause()}
 let wake=null;
 async function lockWake(){try{if('wakeLock' in navigator&&!$('ses').hidden)wake=await navigator.wakeLock.request('screen')}catch(e){wake=null}}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')lockWake()});
 
 /* ---------- session ---------- */
 function buildSteps(){
-  const s=[{ty:'prep',ti:'Sẵn sàng',sub:'Chuẩn bị khởi động',dur:10,an:'w1',tip:'Đứng thẳng, thả lỏng vai. Bắt đầu với xoay vai.',say:'Chuẩn bị. Mười giây nữa bắt đầu khởi động với xoay vai.'}];
-  WARM.forEach((w,i)=>s.push({ty:'warm',ti:w.n,sub:`Khởi động ${i+1}/5`,dur:w.d,an:w.k,tip:w.tx,say:w.n}));
-  s.push({ty:'prep',ti:'Chuẩn bị bài chính',sub:'Tiếp theo: '+EX[0].n,dur:10,an:'sq',tip:EX[0].st[0][1],say:'Xong khởi động. Chuẩn bị vào bài chính, động tác một, '+EX[0].n});
+  const s=[{ty:'prep',ti:'Sẵn sàng',sub:'Chuẩn bị khởi động',dur:10,an:'w1',tip:'Đứng thẳng, thả lỏng vai. Bắt đầu với xoay vai.',say:['b2','prep']}];
+  WARM.forEach((w,i)=>s.push({ty:'warm',ti:w.n,sub:`Khởi động ${i+1}/5`,dur:w.d,an:w.k,tip:w.tx,say:['b2','n_'+w.k]}));
+  s.push({ty:'prep',ti:'Chuẩn bị bài chính',sub:'Tiếp theo: '+EX[0].n,dur:10,an:EX[0].k,tip:EX[0].prep||EX[0].st[0][1],say:['b2','main','n_'+EX[0].k]});
   for(let r=1;r<=3;r++)EX.forEach((e,j)=>{
-    s.push({ty:'work',ti:e.n,sub:`Vòng ${r}/3, động tác ${j+1}/4`,dur:45,an:e.k,tip:e.hip||e.tip,hip:!!e.hip,say:`${e.n}. Vòng ${r}.`});
-    if(r===3&&j===3)s.push({ty:'cool',ti:'Thả lỏng',sub:'Sắp xong rồi',dur:15,an:'cd',tip:'Hít thở sâu, chậm. Lắc nhẹ tay chân.',say:'Thả lỏng, hít thở thật sâu.'});
-    else{const n=EX[(j+1)%4],gb=n.k==='gb';s.push({ty:'rest',ti:'Nghỉ 15 giây',sub:'Tiếp theo: '+n.n,dur:15,an:n.k,tip:gb?'Trải thảm, nằm ngửa sẵn sàng.':n.k==='pu'?'Đứng trước bàn hoặc tường, đặt tay sẵn.':n.st[0][1],say:`Nghỉ. Tiếp theo, ${n.n}.`})}
+    s.push({ty:'work',ti:e.n,sub:`Vòng ${r}/3, động tác ${j+1}/4`,dur:45,an:e.k,tip:e.hip||e.tip,hip:!!e.hip,say:['b1','n_'+e.k,'v'+r]});
+    if(r===3&&j===3)s.push({ty:'cool',ti:'Thả lỏng',sub:'Sắp xong rồi',dur:15,an:'cd',tip:'Hít thở sâu, chậm. Lắc nhẹ tay chân.',say:['b2','cool']});
+    else{const n=EX[(j+1)%4];s.push({ty:'rest',ti:'Nghỉ 15 giây',sub:'Tiếp theo: '+n.n,dur:15,an:n.k,tip:n.prep||n.st[0][1],say:['b2','rest','n_'+n.k]})}
   });
   return s;
 }
@@ -484,20 +562,19 @@ function goStep(i,carry,quiet){
   $('sTi').textContent=st.ti;$('sSub').textContent=st.sub;
   const tp=$('sTip');tp.textContent=st.tip||'';tp.className='tip'+(st.hip?' h':'');
   $('segs').innerHTML=steps.map((x,j)=>`<i class="${j<i?'on':j===i?'cur':''}" style="flex:${x.dur}"></i>`).join('');
-  if(!quiet){beep(st.ty==='work'?988:740,.35);say(st.say)}
+  if(!quiet)say(st.say);else hush()
 }
 function startSes(){
-  try{if(!ctx){const C=window.AudioContext||window.webkitAudioContext;if(C)ctx=new C()}ctx&&ctx.resume()}catch(e){}
-  steps=buildSteps();$('ses').hidden=false;document.body.style.overflow='hidden';
+  EX=planFor(today());steps=buildSteps();$('ses').hidden=false;document.body.style.overflow='hidden';
   ses.run=true;goStep(0);setPlayIcon();setSnd();lockWake();requestAnimationFrame(frame);
 }
-function pause(){if(!ses.run)return;ses.acc=el();ses.run=false;setPlayIcon();try{speechSynthesis.cancel()}catch(e){}}
-function resume(){if(ses.run)return;ses.t0=performance.now();ses.run=true;setPlayIcon();try{ctx&&ctx.resume()}catch(e){}}
-function close(){ses.run=false;$('ses').hidden=true;$('dQuit').hidden=true;$('dDone').hidden=true;document.body.style.overflow='';try{speechSynthesis.cancel()}catch(e){}try{wake&&wake.release()}catch(e){}wake=null;renderStats();renderCal()}
+function pause(){if(!ses.run)return;ses.acc=el();ses.run=false;setPlayIcon();hush()}
+function resume(){if(ses.run)return;ses.t0=performance.now();ses.run=true;setPlayIcon()}
+function close(){ses.run=false;$('ses').hidden=true;$('dQuit').hidden=true;$('dDone').hidden=true;document.body.style.overflow='';hush();try{wake&&wake.release()}catch(e){}wake=null;renderStats();renderCal()}
 function finish(){
   ses.run=false;setPlayIcon();S.done[key(today())]=true;save();
   const n=streak();$('doneTx').textContent=n>1?`Chuỗi ${n} ngày liên tiếp. Giữ nhịp này tới Tết nhé.`:'Ngày đầu tiên của chuỗi. Mai gặp lại nhé.';
-  $('dDone').hidden=false;beep(1047,.6);say('Hoàn thành. Bạn làm tốt lắm.');
+  $('dDone').hidden=false;say(['end','done']);
 }
 function frame(){
   if($('ses').hidden)return;
@@ -508,8 +585,8 @@ function frame(){
   }
   const rem=st.dur-e,s=Math.ceil(rem);
   if(ses.run){
-    if(s<=3&&s>=1&&s!==ses.bp){ses.bp=s;beep(660,.15,.28)}
-    if(st.ty==='work'&&rem<=10&&!ses.ten){ses.ten=true;say('Còn mười giây')}
+    if(s<=3&&s>=1&&s!==ses.bp){ses.bp=s;if(!(q.length||(!au.paused&&au.currentTime<stopAt)))say(['tk'])}
+    if(st.ty==='work'&&rem<=10&&!ses.ten){ses.ten=true;say(['ten'])}
   }
   $('sTm').textContent=fmtT(s);
   $('sPg').style.width=(e/st.dur*100).toFixed(1)+'%';
@@ -527,7 +604,7 @@ $('bX').onclick=()=>{pause();$('dQuit').hidden=false};
 $('qNo').onclick=()=>{$('dQuit').hidden=true;resume()};
 $('qYes').onclick=close;
 $('dOk').onclick=close;
-$('bSnd').onclick=()=>{const on=!(S.sound||S.voice);S.sound=S.voice=on;save();$('cVoice').checked=$('cSound').checked=on;setSnd();if(!on)try{speechSynthesis.cancel()}catch(e){}};
+$('bSnd').onclick=()=>{const on=!(S.sound||S.voice);S.sound=S.voice=on;save();$('cVoice').checked=$('cSound').checked=on;setSnd();if(!on)hush()};
 document.addEventListener('keydown',e=>{if($('ses').hidden)return;if(e.key===' '){e.preventDefault();ses.run?pause():resume()}else if(e.key==='ArrowRight')$('bNext').click();else if(e.key==='ArrowLeft')$('bPrev').click();else if(e.key==='Escape')$('bX').click()});
 
 renderStats();renderCal();renderW();
