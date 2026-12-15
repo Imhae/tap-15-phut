@@ -130,15 +130,8 @@ footer{color:var(--mute);font-size:14px;padding:36px 0 max(36px,env(safe-area-in
 
 <main class="wrap">
   <section>
-    <h2>Một buổi tập gồm gì</h2>
-    <p class="sd">Bấm bắt đầu rồi đặt điện thoại ở chỗ dễ nhìn. App tự chuyển động tác, đọc tên động tác và kêu bíp 3 giây trước khi đổi. Cast lên TV vẫn nghe được tiếng.</p>
-    <div class="tl"><div class="w">Khởi động<small>3 phút</small></div><div class="r">Vòng 1<small>4 phút</small></div><div class="r">Vòng 2<small>4 phút</small></div><div class="r">Vòng 3<small>4 phút</small></div></div>
-  </section>
-
-  <section>
     <h2>Bài hôm nay</h2>
-    <p class="sd">Mỗi ngày app tự đổi sang bộ 4 động tác khác, xoay vòng trong 12 động tác. Tất cả đều nhẹ cho khớp háng trái. Xem hình động trước khi tập, làm chậm và đúng tư thế quan trọng hơn làm nhanh.</p>
-    <div class="row" style="margin:-6px 0 18px"><button class="btn g" id="shuf" type="button">Đổi bộ động tác khác</button><span id="tmr" style="color:var(--mute);font-size:14px"></span></div>
+    <div class="row" style="margin:10px 0 18px"><button class="btn g" id="shuf" type="button">Đổi bộ động tác khác</button><span id="tmr" style="color:var(--mute);font-size:14px"></span></div>
     <div class="sl"><button id="cPrev" type="button" aria-label="Động tác trước"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div class="dots" id="dots"></div><button id="cNext" type="button" aria-label="Động tác tiếp"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
     <div class="cards" id="cards" tabindex="0" role="region" aria-label="Các động tác hôm nay, vuốt ngang để xem"></div>
   </section>
@@ -453,6 +446,7 @@ const fromKey=k=>{const[a,b,c]=k.split('-').map(Number);return new Date(a,b-1,c)
 const TET=new Date(2027,1,6);
 const today=()=>day0(new Date());
 if(!S.start){S.start=key(today());save()}
+if(!S.seed1){S.done['2026-12-14']=true;if(S.start>'2026-12-14')S.start='2026-12-14';S.seed1=1;save()}
 const dd=(a,b)=>Math.round((b-a)/864e5);
 function planFor(d){const n=dd(BASE,d)+((S.ofs||{})[key(d)]||0),c=Math.floor(n/3);return SLOTS.map((o,i)=>EXALL[o[(((n+i*c)%3)+3)%3]])}
 function streak(){let d=today(),n=0;if(!S.done[key(d)])d.setDate(d.getDate()-1);while(S.done[key(d)]){n++;d.setDate(d.getDate()-1)}return n}
