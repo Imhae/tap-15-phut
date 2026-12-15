@@ -38,8 +38,19 @@ h2{font-size:clamp(24px,4.6vw,32px);line-height:1.1;margin:0 0 6px;font-weight:8
 .tl div{padding:12px 10px;line-height:1.25}
 .tl small{display:block;font-weight:400;font-size:13px}
 .tl .w{flex:3;background:var(--sun);color:#1d1419}.tl .r{flex:4;background:var(--co);color:#fff}
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px}
-.card{background:var(--soft);border-radius:22px;padding:14px 16px 18px}
+.cards{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:18px;margin-inline:-18px;padding:0 18px 4px;scrollbar-width:none;overscroll-behavior-x:contain}
+.cards::-webkit-scrollbar{display:none}
+.cards:focus-visible{outline:3px solid var(--sun);outline-offset:2px;border-radius:22px}
+.card{flex:0 0 min(86%,380px);scroll-snap-align:start;background:var(--soft);border-radius:22px;padding:14px 16px 18px}
+.sl{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.sl>button{width:48px;height:48px;border-radius:50%;border:0;background:var(--soft);display:grid;place-items:center;padding:0;flex:none}
+.sl>button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.sl>button:disabled{opacity:.35;cursor:default}
+.dots{flex:1;display:flex;justify-content:center;flex-wrap:wrap}
+.dots button{width:32px;height:44px;border:0;background:none;padding:0;display:grid;place-items:center}
+.dots button::before{content:"";width:10px;height:10px;border-radius:5px;background:var(--line);transition:width .2s,background .2s}
+.dots button.on::before{width:24px;background:var(--co)}
+@media(prefers-reduced-motion:reduce){.dots button::before{transition:none}}
 .card svg{width:100%;height:auto;aspect-ratio:300/240;display:block}
 .card h3{font-size:21px;line-height:1.2;margin:6px 0 2px}
 .tg{color:var(--co);font-weight:700;font-size:14px;margin:0}
@@ -128,7 +139,8 @@ footer{color:var(--mute);font-size:14px;padding:36px 0 max(36px,env(safe-area-in
     <h2>Bài hôm nay</h2>
     <p class="sd">Mỗi ngày app tự đổi sang bộ 4 động tác khác, xoay vòng trong 12 động tác. Tất cả đều nhẹ cho khớp háng trái. Xem hình động trước khi tập, làm chậm và đúng tư thế quan trọng hơn làm nhanh.</p>
     <div class="row" style="margin:-6px 0 18px"><button class="btn g" id="shuf" type="button">Đổi bộ động tác khác</button><span id="tmr" style="color:var(--mute);font-size:14px"></span></div>
-    <div class="cards" id="cards"></div>
+    <div class="sl"><button id="cPrev" type="button" aria-label="Động tác trước"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div class="dots" id="dots"></div><button id="cNext" type="button" aria-label="Động tác tiếp"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
+    <div class="cards" id="cards" tabindex="0" role="region" aria-label="Các động tác hôm nay, vuốt ngang để xem"></div>
   </section>
 
   <section>
@@ -504,9 +516,18 @@ function renderPlan(){
   io.disconnect();homeFigs=[];
   const hf=$('heroFig');hf.setAttribute('aria-label','Hình người minh hoạ động tác '+EX[0].n);
   homeFigs.push({el:hf,an:A[EX[0].k],draw:makeFig(hf,A[EX[0].k].props),vis:true});
+  $('cards').scrollLeft=0;$('dots').innerHTML=[...$('cards').children].map((c,i)=>`<button type="button" aria-label="Xem thẻ ${i+1}"></button>`).join('');slSync();
   document.querySelectorAll('#cards svg[data-an]').forEach(el=>{const an=A[el.dataset.an];homeFigs.push({el,an,draw:makeFig(el,an.props),vis:false})});
   homeFigs.forEach(f=>{io.observe(f.el);f.draw(sample(f.an,1.2).p)});
 }
+const cs=$('cards');
+const slIdx=()=>{const c=cs.children;if(c.length<2)return 0;const st=c[1].offsetLeft-c[0].offsetLeft;return Math.max(0,Math.min(c.length-1,Math.round(cs.scrollLeft/st)))};
+function slSync(){const i=slIdx(),n=cs.children.length,end=cs.scrollLeft>=cs.scrollWidth-cs.clientWidth-4;[...$('dots').children].forEach((d,j)=>{d.classList.toggle('on',j===i);d.setAttribute('aria-current',j===i?'true':'false')});$('cPrev').disabled=i<=0;$('cNext').disabled=i>=n-1||end}
+function slGo(i){const c=cs.children;i=Math.max(0,Math.min(c.length-1,i));cs.scrollTo({left:c[i].offsetLeft-c[0].offsetLeft,behavior:reduce?'auto':'smooth'})}
+cs.addEventListener('scroll',()=>requestAnimationFrame(slSync),{passive:true});
+$('cPrev').onclick=()=>slGo(slIdx()-1);$('cNext').onclick=()=>slGo(slIdx()+1);
+$('dots').addEventListener('click',e=>{const b=e.target.closest('button');if(b)slGo([...$('dots').children].indexOf(b))});
+cs.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();slGo(slIdx()+1)}else if(e.key==='ArrowLeft'){e.preventDefault();slGo(slIdx()-1)}});
 $('shuf').onclick=()=>{const k=key(today());S.ofs=S.ofs||{};S.ofs[k]=(S.ofs[k]||0)+1;save();renderPlan()};
 renderPlan();
 const t00=performance.now();
