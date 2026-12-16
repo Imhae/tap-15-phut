@@ -548,13 +548,13 @@ $('cVoice').onchange=e=>{S.voice=e.target.checked;save()};
 $('cSound').onchange=e=>{S.sound=e.target.checked;save()};
 
 /* ---------- audio: one mp3 sprite played by an <audio> element, so casting and silent mode keep the sound ---------- */
-const SPR={"b1":[0.6,1.0],"b2":[1.35,1.75],"tk":[2.1,2.3],"end":[2.65,3.3],"n_sq":[3.65,5.562],"n_pu":[5.912,7.446],"n_tw":[7.796,9.18],"n_gb":[9.53,10.245],"n_pn":[10.595,12.173],"n_ss":[12.523,14.068],"n_kb":[14.418,15.79],"n_op":[16.14,17.434],"n_sb":[17.784,19.162],"n_sc":[19.512,21.275],"n_cr":[21.625,24.007],"n_bd":[24.357,25.852],"n_w1":[26.202,26.95],"n_w2":[27.3,28.374],"n_w3":[28.724,29.515],"n_w4":[29.865,31.483],"n_w5":[31.833,32.832],"v1":[33.182,33.768],"v2":[34.118,34.849],"v3":[35.199,35.87],"v4":[36.22,36.918],"rest":[37.268,38.623],"ten":[38.973,39.866],"prep":[40.216,43.876],"main":[44.226,47.96],"fin":[48.31,53.971],"cool":[54.321,56.409],"done":[56.759,59.016]};
+const SPR={"b1":[0.6,1.0],"b2":[1.35,1.75],"tk":[2.1,2.3],"end":[2.65,3.3],"n_sq":[3.65,5.562],"n_pu":[5.912,7.446],"n_tw":[7.796,9.18],"n_gb":[9.53,10.245],"n_pn":[10.595,12.173],"n_ss":[12.523,14.068],"n_kb":[14.418,15.79],"n_op":[16.14,17.434],"n_sb":[17.784,19.162],"n_sc":[19.512,21.275],"n_cr":[21.625,24.007],"n_bd":[24.357,25.852],"n_w1":[26.202,26.95],"n_w2":[27.3,28.374],"n_w3":[28.724,29.515],"n_w4":[29.865,31.483],"n_w5":[31.833,32.832],"v1":[33.182,33.768],"v2":[34.118,34.849],"v3":[35.199,35.87],"v4":[36.22,36.918],"rest":[37.268,38.623],"ten":[38.973,39.866],"prep":[40.216,43.876],"main":[44.226,47.96],"fin":[48.31,53.971],"c5":[54.321,54.715],"c4":[55.065,55.51],"c3":[55.86,56.282],"c2":[56.632,57.086],"c1":[57.436,57.77],"cool":[58.12,60.208],"done":[60.558,62.815]};
 const BEEPS=['b1','b2','tk','end'];
 const au=new Audio('voice.mp3');au.preload='auto';
 try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
-let q=[],stopAt=0;
+let q=[],stopAt=0,cur='';
 function clip(){
-  const id=q.shift();if(!id){au.pause();return}
+  const id=q.shift();if(!id){au.pause();return}cur=id;
   const r=SPR[id];stopAt=r[1];
   const go=()=>{try{au.currentTime=r[0]}catch(e){}const p=au.play();if(p&&p.catch)p.catch(()=>{})};
   if(au.readyState<1){const p=au.play();if(p&&p.catch)p.catch(()=>{});au.addEventListener('loadedmetadata',go,{once:true})}else go();
@@ -577,7 +577,7 @@ function buildSteps(lv){
   const L=LV[lv]||LV[1],N=L.r;
   const s=[{ty:'prep',ti:'Sẵn sàng',sub:'Chuẩn bị khởi động',dur:10,an:'w1',tip:'Đứng thẳng, thả lỏng vai. Bắt đầu với xoay vai.',say:['b2','prep']}];
   WARM.forEach((w,i)=>s.push({ty:'warm',ti:w.n,sub:`Khởi động ${i+1}/5`,dur:w.d,an:w.k,tip:w.tx,say:['b2','n_'+w.k]}));
-  s.push({ty:'prep',ti:'Chuẩn bị bài chính',sub:'Tiếp theo: '+EX[0].n,dur:10,an:EX[0].k,tip:EX[0].prep||EX[0].st[0][1],say:['b2','main','n_'+EX[0].k]});
+  s.push({ty:'prep',ti:'Chuẩn bị bài chính',sub:'Tiếp theo: '+EX[0].n,dur:15,an:EX[0].k,tip:EX[0].prep||EX[0].st[0][1],say:['b2','main','n_'+EX[0].k]});
   for(let r=1;r<=N;r++)EX.forEach((e,j)=>{
     s.push({ty:'work',ti:e.n,sub:`Vòng ${r}/${N}, động tác ${j+1}/4`,dur:L.w,sp:L.sp,an:e.k,tip:e.hip||e.tip,hip:!!e.hip,say:['b1','n_'+e.k,'v'+r]});
     if(r<N||j<3){const n=EX[(j+1)%4];s.push({ty:'rest',ti:`Nghỉ ${L.rs} giây`,sub:'Tiếp theo: '+n.n,dur:L.rs,an:n.k,tip:n.prep||n.st[0][1],say:['b2','rest','n_'+n.k]});return}
@@ -628,7 +628,7 @@ function frame(){
   }
   const rem=st.dur-e,s=Math.ceil(rem);
   if(ses.run){
-    if(s<=3&&s>=1&&s!==ses.bp){ses.bp=s;if(!(q.length||(!au.paused&&au.currentTime<stopAt)))say(['tk'])}
+    if(s<=5&&s>=1&&s!==ses.bp&&rem<st.dur-.5){ses.bp=s;const busy=q.length||(!au.paused&&au.currentTime<stopAt-.05&&!/^c\d$/.test(cur));if(!(busy&&s>=4))say(S.voice?['c'+s]:s<=3?['tk']:[])}
     if(st.ty==='work'&&rem<=10&&!ses.ten){ses.ten=true;say(['ten'])}
   }
   $('sTm').textContent=fmtT(s);

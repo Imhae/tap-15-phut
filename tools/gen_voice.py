@@ -8,7 +8,7 @@ P=[('n_sq','Xờ quát nông, vươn tay'),('n_pu','Chống đẩy nghiêng trê
 ('v1','Vòng một.'),('v2','Vòng hai.'),('v3','Vòng ba.'),('v4','Vòng bốn.'),('rest','Nghỉ. Tiếp theo,'),('ten','Còn mười giây'),
 ('prep','Chuẩn bị. Mười giây nữa bắt đầu khởi động với xoay vai.'),('main','Xong khởi động. Chuẩn bị vào bài chính. Động tác một,'),
 ('fin','Nghỉ. Tiếp theo là phần đốt mỡ cuối. Làm nhanh hơn, vẫn giữ đúng tư thế.'),
-('cool','Thả lỏng, hít thở thật sâu.'),('done','Hoàn thành. Bạn làm tốt lắm.')]
+('c5','Năm'),('c4','Bốn'),('c3','Ba'),('c2','Hai'),('c1','Một'),('cool','Thả lỏng, hít thở thật sâu.'),('done','Hoàn thành. Bạn làm tốt lắm.')]
 B=[('b1',988,.35),('b2',740,.35),('tk',660,.15),('end',1047,.6)]
 R=22050
 here=os.path.dirname(os.path.abspath(__file__));tmp=tempfile.mkdtemp()
