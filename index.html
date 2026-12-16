@@ -73,7 +73,9 @@ h2{font-size:clamp(24px,4.6vw,32px);line-height:1.1;margin:0 0 6px;font-weight:8
 .cal .x{visibility:hidden}
 .bar{height:12px;border-radius:6px;background:var(--soft);overflow:hidden;margin:6px 0 16px}.bar i{display:block;height:100%;background:var(--co);border-radius:6px}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-input[type=number]{font:inherit;font-size:17px;padding:10px 14px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);width:140px;min-height:48px}
+#wi{font:inherit;font-size:17px;padding:10px 40px 10px 14px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);width:140px;min-height:48px}
+.kgw{position:relative;display:inline-block}.kgw span{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--mute);pointer-events:none}
+#wi[aria-invalid=true]{border-color:var(--co)}
 .btn{border:0;border-radius:999px;background:var(--co);color:#fff;font-weight:700;padding:10px 22px;min-height:48px}
 .btn.g{background:var(--soft);color:var(--ink)}
 #wch{width:100%;height:160px;display:block;margin-top:16px;color:var(--co)}
@@ -155,7 +157,7 @@ footer{color:var(--mute);font-size:14px;padding:36px 0 max(36px,env(safe-area-in
     <h2>Cân nặng</h2>
     <p class="sd">Cân 1 lần mỗi tuần, buổi sáng sau khi thức dậy, để số liệu ổn định.</p>
     <form class="row" id="wf">
-      <input type="number" id="wi" inputmode="decimal" step="0.1" min="20" max="250" placeholder="kg" aria-label="Cân nặng hôm nay (kg)">
+      <span class="kgw"><input type="text" id="wi" inputmode="decimal" autocomplete="off" placeholder="63.7" aria-label="Cân nặng hôm nay (kg)" aria-describedby="wsum"><span>kg</span></span>
       <button class="btn" type="submit">Lưu hôm nay</button>
       <button class="btn g" type="button" id="wu" hidden>Xoá lần lưu gần nhất</button>
     </form>
@@ -505,7 +507,7 @@ function renderW(){
   $('wl').innerHTML=W.slice(-8).reverse().map(x=>`<span>${fmt(x.d)}: ${x.kg} kg</span>`).join('');
 }
 const fmt=k=>{const d=fromKey(k);return d.getDate()+'/'+(d.getMonth()+1)};
-$('wf').addEventListener('submit',e=>{e.preventDefault();const v=parseFloat(String($('wi').value).replace(',','.'));if(!(v>20&&v<250))return;const k=key(today());S.w=S.w.filter(x=>x.d!==k);S.w.push({d:k,kg:Math.round(v*10)/10});save();$('wi').value='';renderW()});
+$('wf').addEventListener('submit',e=>{e.preventDefault();const m=String($('wi').value).replace(',','.').match(/\d+(\.\d+)?/),v=m?parseFloat(m[0]):NaN;if(!(v>20&&v<250)){$('wi').setAttribute('aria-invalid','true');$('wsum').textContent='Chưa đọc được số cân. Nhập số như 63.7 hoặc 63,7.';$('wi').focus();return}$('wi').removeAttribute('aria-invalid');const k=key(today());S.w=S.w.filter(x=>x.d!==k);S.w.push({d:k,kg:Math.round(v*10)/10});save();$('wi').value='';renderW()});
 $('wu').addEventListener('click',()=>{S.w.sort((a,b)=>a.d<b.d?-1:1);S.w.pop();save();renderW()});
 new ResizeObserver(()=>renderW()).observe($('wch').parentElement);
 
