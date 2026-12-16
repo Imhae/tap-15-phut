@@ -440,7 +440,7 @@ const WARM=[
   {k:'w2',n:'Xoay cánh tay',d:30,tx:'Giang ngang hai tay, xoay tròn cổ tay và cánh tay biên độ nhỏ.'},
   {k:'w3',n:'Xoay hông',d:30,tx:'Chống tay lên hông, xoay tròn hông thật chậm và nhẹ.'},
   {k:'w4',n:'Xoay hông chiều ngược lại',d:30,tx:'Vẫn chống hông, đổi chiều xoay, chậm và nhẹ.'},
-  {k:'w5',n:'Bước tại chỗ',d:60,tx:'Dậm chân tại chỗ, đánh tay tự nhiên. Chỉ nhấc gót nhẹ, không nâng cao gối.'}
+  {k:'w5',n:'Bước tại chỗ',d:50,tx:'Dậm chân tại chỗ, đánh tay tự nhiên. Chỉ nhấc gót nhẹ, không nâng cao gối.'}
 ];
 
 /* ---------- storage & dates ---------- */
@@ -456,6 +456,7 @@ const today=()=>day0(new Date());
 if(!S.start){S.start=key(today());save()}
 if(!S.seed1){S.done['2026-12-14']=true;if(S.start>'2026-12-14')S.start='2026-12-14';S.seed1=1;save()}
 if(!S.seed2){S.done['2026-12-14']=true;S.done['2026-12-15']=true;if(S.start>'2026-12-14')S.start='2026-12-14';S.seed2=1;save()}
+if(!S.seed3){S.lvl=1;S.seed3=1;save()}
 const dd=(a,b)=>Math.round((b-a)/864e5);
 function planFor(d){const n=dd(BASE,d)+((S.ofs||{})[key(d)]||0),c=Math.floor(n/3);return SLOTS.map((o,i)=>EXALL[o[(((n+i*c)%3)+3)%3]])}
 function streak(){let d=today(),n=0;if(!S.done[key(d)])d.setDate(d.getDate()-1);while(S.done[key(d)]){n++;d.setDate(d.getDate()-1)}return n}
@@ -570,26 +571,17 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 /* ---------- session ---------- */
 const LV=[
   {n:'Nhẹ',r:3,w:45,rs:15,sp:1,tx:'3 vòng, 45 giây tập, 15 giây nghỉ.'},
-  {n:'Vừa',r:4,w:45,rs:15,sp:1.1,tx:'4 vòng, 45 giây tập, 15 giây nghỉ.'},
-  {n:'Mạnh',r:4,w:50,rs:10,sp:1.2,fin:1,tx:'4 vòng, 50 giây tập, 10 giây nghỉ, thêm 4 phút đốt mỡ cuối buổi.'}
+  {n:'Vừa',r:3,w:50,rs:10,sp:1.1,tx:'3 vòng, 50 giây tập, 10 giây nghỉ.'},
+  {n:'Mạnh',r:3,w:50,rs:10,sp:1.3,tx:'3 vòng, 50 giây tập, 10 giây nghỉ, nhịp nhanh hơn.'}
 ];
-const FIN=['pn','ss','pn','ss'];
 function buildSteps(lv){
   const L=LV[lv]||LV[1],N=L.r;
   const s=[{ty:'prep',ti:'Sẵn sàng',sub:'Chuẩn bị khởi động',dur:10,an:'w1',tip:'Đứng thẳng, thả lỏng vai. Bắt đầu với xoay vai.',say:['b2','prep']}];
   WARM.forEach((w,i)=>s.push({ty:'warm',ti:w.n,sub:`Khởi động ${i+1}/5`,dur:w.d,an:w.k,tip:w.tx,say:['b2','n_'+w.k]}));
-  s.push({ty:'prep',ti:'Chuẩn bị bài chính',sub:'Tiếp theo: '+EX[0].n,dur:15,an:EX[0].k,tip:EX[0].prep||EX[0].st[0][1],say:['b2','main','n_'+EX[0].k]});
+  s.push({ty:'prep',ti:'Chuẩn bị bài chính',sub:'Tiếp theo: '+EX[0].n,dur:10,an:EX[0].k,tip:EX[0].prep||EX[0].st[0][1],say:['b2','n_'+EX[0].k]});
   for(let r=1;r<=N;r++)EX.forEach((e,j)=>{
     s.push({ty:'work',ti:e.n,sub:`Vòng ${r}/${N}, động tác ${j+1}/4`,dur:L.w,sp:L.sp,an:e.k,tip:e.hip||e.tip,hip:!!e.hip,say:['b1','n_'+e.k,'v'+r]});
     if(r<N||j<3){const n=EX[(j+1)%4];s.push({ty:'rest',ti:`Nghỉ ${L.rs} giây`,sub:'Tiếp theo: '+n.n,dur:L.rs,an:n.k,tip:n.prep||n.st[0][1],say:['b2','rest','n_'+n.k]});return}
-    if(L.fin){
-      s.push({ty:'rest',ti:'Nghỉ 20 giây',sub:'Tiếp theo: phần đốt mỡ cuối',dur:20,an:FIN[0],tip:'4 hiệp 40 giây, làm nhanh hơn nhưng vẫn đúng tư thế. Không bật nhảy.',say:['b2','fin']});
-      FIN.forEach((k,i)=>{const f=EXALL[k];
-        s.push({ty:'work',ti:f.n,sub:`Đốt mỡ ${i+1}/4`,dur:40,sp:1.35,an:k,tip:f.hip||'Nhanh hơn, gót chân không rời sàn.',hip:!!f.hip,say:['b1','n_'+k]});
-        if(i<3){const n=EXALL[FIN[i+1]];s.push({ty:'rest',ti:'Nghỉ 20 giây',sub:'Tiếp theo: '+n.n,dur:20,an:n.k,tip:n.st[1][1],say:['b2','rest','n_'+n.k]})}
-      });
-    }
-    s.push({ty:'cool',ti:'Thả lỏng',sub:'Sắp xong rồi',dur:15,an:'cd',tip:'Hít thở sâu, chậm. Lắc nhẹ tay chân.',say:['b2','cool']});
   });
   return s;
 }
