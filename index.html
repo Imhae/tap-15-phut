@@ -455,6 +455,7 @@ const TET=new Date(2027,1,6);
 const today=()=>day0(new Date());
 if(!S.start){S.start=key(today());save()}
 if(!S.seed1){S.done['2026-12-14']=true;if(S.start>'2026-12-14')S.start='2026-12-14';S.seed1=1;save()}
+if(!S.seed2){S.done['2026-12-14']=true;S.done['2026-12-15']=true;if(S.start>'2026-12-14')S.start='2026-12-14';S.seed2=1;save()}
 const dd=(a,b)=>Math.round((b-a)/864e5);
 function planFor(d){const n=dd(BASE,d)+((S.ofs||{})[key(d)]||0),c=Math.floor(n/3);return SLOTS.map((o,i)=>EXALL[o[(((n+i*c)%3)+3)%3]])}
 function streak(){let d=today(),n=0;if(!S.done[key(d)])d.setDate(d.getDate()-1);while(S.done[key(d)]){n++;d.setDate(d.getDate()-1)}return n}
