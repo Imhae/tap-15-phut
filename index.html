@@ -374,9 +374,10 @@ A.cd={props:FLOOR,kf:[
   {p:{...ST,La1:172,La2:178,Ra1:168,Ra2:176,h:186},hold:.5,d:4,c:'Thở ra thật chậm'}
 ]};
 const sin=Math.sin,cos=Math.cos,TAU=2*Math.PI;
-A.w1={props:FLOOR+'<circle class="gh" cx="146" cy="70" r="13"/>',fn:t=>{const f=t/2.4*TAU;return{p:{...ST,sdx:6*cos(f),sdy:-6*sin(f),La1:4+5*cos(f),Ra1:0+5*cos(f)},c:'Vai đưa ra trước, lên, ra sau, xuống'}}};
+const HALF=t=>{const m=((t%30)+30)%30;return[15-Math.abs(m-15),m>=15]};
+A.w1={props:FLOOR+'<circle class="gh" cx="146" cy="70" r="13"/>',fn:t=>{const[g,b]=HALF(t),f=g/2.4*TAU;return{p:{...ST,sdx:6*cos(f),sdy:-6*sin(f),La1:4+5*cos(f),Ra1:0+5*cos(f)},c:b?'Đổi chiều: vai đưa ra sau, lên, ra trước, xuống':'Vai đưa ra trước, lên, ra sau, xuống'}}};
 const FS={x:150,y:130,w:1,t:180,h:180,LlX:160,LlY:217,RlX:140,RlY:217,Rlb:1};
-A.w2={props:FLOOR,fn:t=>{const f=t/1.3*TAU;return{p:{...FS,LaX:240+9*cos(f),LaY:68+9*sin(f),RaX:60-9*cos(f),RaY:68+9*sin(f)},c:'Xoay tròn nhỏ, đều tay'}}};
+A.w2={props:FLOOR,fn:t=>{const[g,b]=HALF(t),f=g/1.3*TAU;return{p:{...FS,LaX:240+9*cos(f),LaY:68+9*sin(f),RaX:60-9*cos(f),RaY:68+9*sin(f)},c:b?'Đổi chiều: xoay ngược lại, đều tay':'Xoay tròn nhỏ, đều tay'}}};
 const hip=dir=>({props:FLOOR+'<ellipse class="gh" cx="150" cy="134" rx="26" ry="7"/>',fn:t=>{const f=dir*t/3.2*TAU;return{p:{...FS,x:150+8*cos(f),y:130+2*sin(f),t:180-5*cos(f),h:180+2*cos(f),La1:42,La2:-58,Ra1:-42,Ra2:58},c:dir>0?'Xoay hông chậm, nhẹ':'Đổi chiều, vẫn chậm và nhẹ'}}});
 A.w3=hip(1);A.w4=hip(-1);
 const SS={...FS,La1:12,La2:6,Ra1:-12,Ra2:-6};
@@ -436,8 +437,8 @@ const SLOTS=[['sq','pn','ss'],['pu','kb','op'],['tw','sb','sc'],['gb','cr','bd']
 const BASE=new Date(2026,11,14);
 let EX=[];
 const WARM=[
-  {k:'w1',n:'Xoay vai',d:30,tx:'Đứng thẳng, xoay tròn khớp vai từ trước ra sau.'},
-  {k:'w2',n:'Xoay cánh tay',d:30,tx:'Giang ngang hai tay, xoay tròn cổ tay và cánh tay biên độ nhỏ.'},
+  {k:'w1',n:'Xoay vai',d:30,fl:15,tx:'Đứng thẳng, xoay tròn khớp vai từ trước ra sau 15 giây, rồi đổi chiều 15 giây.'},
+  {k:'w2',n:'Xoay cánh tay',d:30,fl:15,tx:'Giang ngang hai tay, xoay tròn cánh tay biên độ nhỏ 15 giây, rồi đổi chiều 15 giây.'},
   {k:'w3',n:'Xoay hông',d:30,tx:'Chống tay lên hông, xoay tròn hông thật chậm và nhẹ.'},
   {k:'w4',n:'Xoay hông chiều ngược lại',d:30,tx:'Vẫn chống hông, đổi chiều xoay, chậm và nhẹ.'},
   {k:'w5',n:'Bước tại chỗ',d:50,tx:'Dậm chân tại chỗ, đánh tay tự nhiên. Chỉ nhấc gót nhẹ, không nâng cao gối.'}
@@ -550,9 +551,9 @@ $('cVoice').onchange=e=>{S.voice=e.target.checked;save()};
 $('cSound').onchange=e=>{S.sound=e.target.checked;save()};
 
 /* ---------- audio: one mp3 sprite played by an <audio> element, so casting and silent mode keep the sound ---------- */
-const SPR={"b1":[0.6,1.0],"b2":[1.35,1.75],"tk":[2.1,2.3],"end":[2.65,3.3],"n_sq":[3.65,5.562],"n_pu":[5.912,7.446],"n_tw":[7.796,9.18],"n_gb":[9.53,10.245],"n_pn":[10.595,12.173],"n_ss":[12.523,14.068],"n_kb":[14.418,15.79],"n_op":[16.14,17.434],"n_sb":[17.784,19.162],"n_sc":[19.512,21.275],"n_cr":[21.625,24.007],"n_bd":[24.357,25.852],"n_w1":[26.202,26.95],"n_w2":[27.3,28.374],"n_w3":[28.724,29.515],"n_w4":[29.865,31.483],"n_w5":[31.833,32.832],"v1":[33.182,33.768],"v2":[34.118,34.849],"v3":[35.199,35.87],"v4":[36.22,36.918],"rest":[37.268,38.623],"ten":[38.973,39.866],"prep":[40.216,43.876],"main":[44.226,47.96],"fin":[48.31,53.971],"c5":[54.321,54.715],"c4":[55.065,55.51],"c3":[55.86,56.282],"c2":[56.632,57.086],"c1":[57.436,57.77],"cool":[58.12,60.208],"done":[60.558,62.815]};
+const SPR={"b1":[0.6,1.0],"b2":[1.35,1.75],"tk":[2.1,2.3],"end":[2.65,3.3],"n_sq":[3.65,5.562],"n_pu":[5.912,7.446],"n_tw":[7.796,9.18],"n_gb":[9.53,10.245],"n_pn":[10.595,12.173],"n_ss":[12.523,14.068],"n_kb":[14.418,15.79],"n_op":[16.14,17.434],"n_sb":[17.784,19.162],"n_sc":[19.512,21.275],"n_cr":[21.625,24.007],"n_bd":[24.357,25.852],"n_w1":[26.202,26.95],"n_w2":[27.3,28.374],"n_w3":[28.724,29.515],"n_w4":[29.865,31.483],"n_w5":[31.833,32.832],"v1":[33.182,33.768],"v2":[34.118,34.849],"v3":[35.199,35.87],"v4":[36.22,36.918],"rest":[37.268,38.623],"ten":[38.973,39.866],"flip":[40.216,41.025],"prep":[41.375,45.036],"main":[45.386,49.12],"fin":[49.47,55.131],"c5":[55.481,55.875],"c4":[56.225,56.67],"c3":[57.02,57.442],"c2":[57.792,58.246],"c1":[58.596,58.93],"cool":[59.28,61.368],"done":[61.718,63.975]};
 const BEEPS=['b1','b2','tk','end'];
-const au=new Audio('voice.mp3');au.preload='auto';
+const au=new Audio('voice.mp3?v=2');au.preload='auto';
 try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
 let q=[],stopAt=0,cur='';
 function clip(){
@@ -577,7 +578,7 @@ const LV=[
 function buildSteps(lv){
   const L=LV[lv]||LV[1],N=L.r;
   const s=[{ty:'prep',ti:'Sẵn sàng',sub:'Chuẩn bị khởi động',dur:10,an:'w1',tip:'Đứng thẳng, thả lỏng vai. Bắt đầu với xoay vai.',say:['b2','prep']}];
-  WARM.forEach((w,i)=>s.push({ty:'warm',ti:w.n,sub:`Khởi động ${i+1}/5`,dur:w.d,an:w.k,tip:w.tx,say:['b2','n_'+w.k]}));
+  WARM.forEach((w,i)=>s.push({ty:'warm',ti:w.n,sub:`Khởi động ${i+1}/5`,dur:w.d,fl:w.fl,an:w.k,tip:w.tx,say:['b2','n_'+w.k]}));
   s.push({ty:'prep',ti:'Chuẩn bị bài chính',sub:'Tiếp theo: '+EX[0].n,dur:10,an:EX[0].k,tip:EX[0].prep||EX[0].st[0][1],say:['b2','n_'+EX[0].k]});
   for(let r=1;r<=N;r++)EX.forEach((e,j)=>{
     s.push({ty:'work',ti:e.n,sub:`Vòng ${r}/${N}, động tác ${j+1}/4`,dur:L.w,sp:L.sp,an:e.k,tip:e.hip||e.tip,hip:!!e.hip,say:['b1','n_'+e.k,'v'+r]});
@@ -591,7 +592,7 @@ const el=()=>ses.acc+(ses.run?(performance.now()-ses.t0)/1000:0);
 function setPlayIcon(){$('plI').setAttribute('d',ses.run?'M6 5h4v14H6zM14 5h4v14h-4z':'M8 5v14l11-7z');$('bPlay').setAttribute('aria-label',ses.run?'Tạm dừng':'Tiếp tục')}
 function setSnd(){const on=S.sound||S.voice;$('sndW').style.display=on?'':'none';$('sndX').style.display=on?'none':''}
 function goStep(i,carry,quiet){
-  ses.i=i;ses.acc=carry||0;ses.t0=performance.now();ses.bp=-1;ses.ten=false;
+  ses.i=i;ses.acc=carry||0;ses.t0=performance.now();ses.bp=-1;ses.ten=false;ses.fl=false;
   const st=steps[i];sAn=A[st.an];
   $('ses').className='ses '+st.ty;
   sDraw=makeFig($('sFig'),sAn.props);
@@ -622,6 +623,7 @@ function frame(){
   const rem=st.dur-e,s=Math.ceil(rem);
   if(ses.run){
     if(s<=5&&s>=1&&s!==ses.bp&&rem<st.dur-.5){ses.bp=s;const busy=q.length||(!au.paused&&au.currentTime<stopAt-.05&&!/^c\d$/.test(cur));if(!(busy&&s>=4))say(S.voice?['c'+s]:s<=3?['tk']:[])}
+    if(st.fl&&e>=st.fl&&e<st.fl+2&&!ses.fl){ses.fl=true;say(['tk','flip'])}
     if(st.ty==='work'&&rem<=10&&!ses.ten){ses.ten=true;say(['ten'])}
   }
   $('sTm').textContent=fmtT(s);
