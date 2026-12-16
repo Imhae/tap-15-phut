@@ -26,7 +26,12 @@ h1{font-size:clamp(32px,7vw,52px);line-height:1.05;font-weight:800;margin:0 0 12
 .lede{margin:0;font-size:17px;max-width:34em}
 .big{background:var(--deep);color:#fff;border:0;border-radius:999px;padding:14px 28px;font-weight:700;font-size:19px;min-height:58px;width:100%;max-width:380px;margin-top:18px;display:flex;align-items:center;justify-content:center;gap:10px}
 .big svg{width:22px;height:22px;fill:currentColor}
-.tm0{font-size:14px;margin:10px 0 0;min-height:1.4em}
+.tm0{font-size:14px;margin:10px 0 0;min-height:1.4em;max-width:380px}
+.lv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:18px;max-width:380px}
+.lv button{border:0;border-radius:14px;background:rgba(0,0,0,.16);color:#fff;padding:8px 4px;min-height:54px;font-weight:700;font-size:16px;line-height:1.2}
+.lv small{display:block;font-weight:500;font-size:13px}
+.lv .on{background:#fff;color:#c9381c}
+@media(max-width:760px){.lv,.tm0{max-width:none}}
 @media(max-width:760px){.hg{grid-template-columns:minmax(0,1fr);grid-template-areas:"t" "f" "b";padding-top:12px}.hf{max-height:40vh}.big{max-width:none}}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid rgba(255,255,255,.4);padding-block:14px 20px;gap:10px}
 .stats b{display:block;font-size:clamp(28px,6vw,42px);font-weight:800;line-height:1.05}
@@ -116,11 +121,12 @@ footer{color:var(--mute);font-size:14px;padding:36px 0 max(36px,env(safe-area-in
 <header class="hero">
   <div class="wrap hg">
     <div class="ht">
-      <h1>15 phút mỗi ngày, gọn dần tới Tết</h1>
-      <p class="lede">3 phút khởi động, rồi 4 động tác lặp 3 vòng: 45 giây tập, 15 giây nghỉ. Mỗi ngày một bộ động tác khác, tất cả đã chỉnh nhẹ cho khớp háng trái.</p>
+      <h1>Tập mỗi ngày, gọn dần tới Tết</h1>
+      <p class="lede">3 phút khởi động, rồi 4 động tác lặp nhiều vòng. Chọn mức tập hợp với hôm nay. Mỗi ngày một bộ động tác khác, tất cả đã chỉnh nhẹ cho khớp háng trái.</p>
     </div>
     <svg id="heroFig" class="hf" role="img" aria-label="Hình người minh hoạ động tác squat nông vươn tay"></svg>
     <div class="hb">
+      <div class="lv" id="lv" role="radiogroup" aria-label="Mức tập"></div>
       <button id="go" class="big"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Bắt đầu buổi tập</button>
       <p id="todayMsg" class="tm0"></p>
     </div>
@@ -436,7 +442,7 @@ const WARM=[
 ];
 
 /* ---------- storage & dates ---------- */
-let S={done:{},w:[],start:null,voice:true,sound:true,ofs:{}};
+let S={done:{},w:[],start:null,voice:true,sound:true,ofs:{},lvl:1};
 try{Object.assign(S,JSON.parse(localStorage.getItem('tap15')||'{}'))}catch(e){}
 const save=()=>{try{localStorage.setItem('tap15',JSON.stringify(S))}catch(e){}};
 const p2=n=>String(n).padStart(2,'0');
@@ -455,8 +461,14 @@ function streak(){let d=today(),n=0;if(!S.done[key(d)])d.setDate(d.getDate()-1);
 function renderStats(){
   const t=today(),left=dd(t,TET),tot=Object.keys(S.done).filter(k=>S.done[k]).length;
   $('stats').innerHTML=`<div><b>${left>0?left:0}</b><span>ngày tới Tết Đinh Mùi</span></div><div><b>${tot}</b><span>buổi đã tập</span></div><div><b>${streak()}</b><span>ngày liên tiếp</span></div>`;
-  $('todayMsg').textContent=S.done[key(t)]?'Hôm nay đã tập xong. Tập thêm thì cứ bấm.':'Hôm nay chưa tập. Chỉ 15 phút 20 giây thôi.';
+  renderLv();
 }
+function renderLv(){
+  const cur=S.lvl??1;
+  $('lv').innerHTML=LV.map((l,i)=>`<button type="button" role="radio" aria-checked="${i===cur}" class="${i===cur?'on':''}" data-i="${i}">${l.n}<small>${Math.round(buildSteps(i).reduce((a,x)=>a+x.dur,0)/60)} phút</small></button>`).join('');
+  $('todayMsg').textContent=(S.done[key(today())]?'Hôm nay đã tập xong. ':'Hôm nay chưa tập. ')+'Mức '+LV[cur].n.toLowerCase()+': '+LV[cur].tx;
+}
+$('lv').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b)return;S.lvl=+b.dataset.i;save();renderLv()});
 function renderCal(){
   const t=today(),st=fromKey(S.start),end=t>TET?t:TET;
   const total=dd(st,TET),doneIn=Object.keys(S.done).filter(k=>S.done[k]&&fromKey(k)>=st&&fromKey(k)<TET).length;
@@ -534,7 +546,7 @@ $('cVoice').onchange=e=>{S.voice=e.target.checked;save()};
 $('cSound').onchange=e=>{S.sound=e.target.checked;save()};
 
 /* ---------- audio: one mp3 sprite played by an <audio> element, so casting and silent mode keep the sound ---------- */
-const SPR={"b1":[0.6,1.0],"b2":[1.35,1.75],"tk":[2.1,2.3],"end":[2.65,3.3],"n_sq":[3.65,5.562],"n_pu":[5.912,7.446],"n_tw":[7.796,9.18],"n_gb":[9.53,10.245],"n_pn":[10.595,12.173],"n_ss":[12.523,14.068],"n_kb":[14.418,15.79],"n_op":[16.14,17.434],"n_sb":[17.784,19.162],"n_sc":[19.512,21.275],"n_cr":[21.625,24.007],"n_bd":[24.357,25.852],"n_w1":[26.202,26.95],"n_w2":[27.3,28.374],"n_w3":[28.724,29.515],"n_w4":[29.865,31.483],"n_w5":[31.833,32.832],"v1":[33.182,33.768],"v2":[34.118,34.849],"v3":[35.199,35.87],"rest":[36.22,37.575],"ten":[37.925,38.817],"prep":[39.167,42.828],"main":[43.178,46.912],"cool":[47.262,49.351],"done":[49.701,51.958]};
+const SPR={"b1":[0.6,1.0],"b2":[1.35,1.75],"tk":[2.1,2.3],"end":[2.65,3.3],"n_sq":[3.65,5.562],"n_pu":[5.912,7.446],"n_tw":[7.796,9.18],"n_gb":[9.53,10.245],"n_pn":[10.595,12.173],"n_ss":[12.523,14.068],"n_kb":[14.418,15.79],"n_op":[16.14,17.434],"n_sb":[17.784,19.162],"n_sc":[19.512,21.275],"n_cr":[21.625,24.007],"n_bd":[24.357,25.852],"n_w1":[26.202,26.95],"n_w2":[27.3,28.374],"n_w3":[28.724,29.515],"n_w4":[29.865,31.483],"n_w5":[31.833,32.832],"v1":[33.182,33.768],"v2":[34.118,34.849],"v3":[35.199,35.87],"v4":[36.22,36.918],"rest":[37.268,38.623],"ten":[38.973,39.866],"prep":[40.216,43.876],"main":[44.226,47.96],"fin":[48.31,53.971],"cool":[54.321,56.409],"done":[56.759,59.016]};
 const BEEPS=['b1','b2','tk','end'];
 const au=new Audio('voice.mp3');au.preload='auto';
 try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
@@ -553,14 +565,28 @@ async function lockWake(){try{if('wakeLock' in navigator&&!$('ses').hidden)wake=
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')lockWake()});
 
 /* ---------- session ---------- */
-function buildSteps(){
+const LV=[
+  {n:'Nhẹ',r:3,w:45,rs:15,sp:1,tx:'3 vòng, 45 giây tập, 15 giây nghỉ.'},
+  {n:'Vừa',r:4,w:45,rs:15,sp:1.1,tx:'4 vòng, 45 giây tập, 15 giây nghỉ.'},
+  {n:'Mạnh',r:4,w:50,rs:10,sp:1.2,fin:1,tx:'4 vòng, 50 giây tập, 10 giây nghỉ, thêm 4 phút đốt mỡ cuối buổi.'}
+];
+const FIN=['pn','ss','pn','ss'];
+function buildSteps(lv){
+  const L=LV[lv]||LV[1],N=L.r;
   const s=[{ty:'prep',ti:'Sẵn sàng',sub:'Chuẩn bị khởi động',dur:10,an:'w1',tip:'Đứng thẳng, thả lỏng vai. Bắt đầu với xoay vai.',say:['b2','prep']}];
   WARM.forEach((w,i)=>s.push({ty:'warm',ti:w.n,sub:`Khởi động ${i+1}/5`,dur:w.d,an:w.k,tip:w.tx,say:['b2','n_'+w.k]}));
   s.push({ty:'prep',ti:'Chuẩn bị bài chính',sub:'Tiếp theo: '+EX[0].n,dur:10,an:EX[0].k,tip:EX[0].prep||EX[0].st[0][1],say:['b2','main','n_'+EX[0].k]});
-  for(let r=1;r<=3;r++)EX.forEach((e,j)=>{
-    s.push({ty:'work',ti:e.n,sub:`Vòng ${r}/3, động tác ${j+1}/4`,dur:45,an:e.k,tip:e.hip||e.tip,hip:!!e.hip,say:['b1','n_'+e.k,'v'+r]});
-    if(r===3&&j===3)s.push({ty:'cool',ti:'Thả lỏng',sub:'Sắp xong rồi',dur:15,an:'cd',tip:'Hít thở sâu, chậm. Lắc nhẹ tay chân.',say:['b2','cool']});
-    else{const n=EX[(j+1)%4];s.push({ty:'rest',ti:'Nghỉ 15 giây',sub:'Tiếp theo: '+n.n,dur:15,an:n.k,tip:n.prep||n.st[0][1],say:['b2','rest','n_'+n.k]})}
+  for(let r=1;r<=N;r++)EX.forEach((e,j)=>{
+    s.push({ty:'work',ti:e.n,sub:`Vòng ${r}/${N}, động tác ${j+1}/4`,dur:L.w,sp:L.sp,an:e.k,tip:e.hip||e.tip,hip:!!e.hip,say:['b1','n_'+e.k,'v'+r]});
+    if(r<N||j<3){const n=EX[(j+1)%4];s.push({ty:'rest',ti:`Nghỉ ${L.rs} giây`,sub:'Tiếp theo: '+n.n,dur:L.rs,an:n.k,tip:n.prep||n.st[0][1],say:['b2','rest','n_'+n.k]});return}
+    if(L.fin){
+      s.push({ty:'rest',ti:'Nghỉ 20 giây',sub:'Tiếp theo: phần đốt mỡ cuối',dur:20,an:FIN[0],tip:'4 hiệp 40 giây, làm nhanh hơn nhưng vẫn đúng tư thế. Không bật nhảy.',say:['b2','fin']});
+      FIN.forEach((k,i)=>{const f=EXALL[k];
+        s.push({ty:'work',ti:f.n,sub:`Đốt mỡ ${i+1}/4`,dur:40,sp:1.35,an:k,tip:f.hip||'Nhanh hơn, gót chân không rời sàn.',hip:!!f.hip,say:['b1','n_'+k]});
+        if(i<3){const n=EXALL[FIN[i+1]];s.push({ty:'rest',ti:'Nghỉ 20 giây',sub:'Tiếp theo: '+n.n,dur:20,an:n.k,tip:n.st[1][1],say:['b2','rest','n_'+n.k]})}
+      });
+    }
+    s.push({ty:'cool',ti:'Thả lỏng',sub:'Sắp xong rồi',dur:15,an:'cd',tip:'Hít thở sâu, chậm. Lắc nhẹ tay chân.',say:['b2','cool']});
   });
   return s;
 }
@@ -580,7 +606,7 @@ function goStep(i,carry,quiet){
   if(!quiet)say(st.say);else hush()
 }
 function startSes(){
-  EX=planFor(today());steps=buildSteps();$('ses').hidden=false;document.body.style.overflow='hidden';
+  EX=planFor(today());steps=buildSteps(S.lvl??1);$('ses').hidden=false;document.body.style.overflow='hidden';
   ses.run=true;goStep(0);setPlayIcon();setSnd();lockWake();requestAnimationFrame(frame);
 }
 function pause(){if(!ses.run)return;ses.acc=el();ses.run=false;setPlayIcon();hush()}
@@ -607,7 +633,7 @@ function frame(){
   $('sPg').style.width=(e/st.dur*100).toFixed(1)+'%';
   const left=steps.slice(ses.i).reduce((a,x)=>a+x.dur,0)-e;
   $('sLeft').textContent='Còn '+fmtT(Math.ceil(left))+' cả buổi';
-  const sm=sample(sAn,e);sDraw(sm.p);
+  const sm=sample(sAn,e*(st.sp||1));sDraw(sm.p);
   $('sCue').textContent=st.ty==='rest'||st.ty==='prep'?'Xem trước động tác':sm.c;
   requestAnimationFrame(frame);
 }
